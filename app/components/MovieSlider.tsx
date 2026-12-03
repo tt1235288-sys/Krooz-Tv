@@ -1,6 +1,5 @@
 'use client';
 
-import { motion } from 'framer-motion';
 import TrimmedImage from './TrimmedImage';
 import { useState, useMemo } from 'react';
 
@@ -168,6 +167,17 @@ const scrollToPricing = () => {
 };
 
 // ---------------------------------------------------------------------------
+// MARQUEE KEYFRAMES — CSS transform animation runs on the compositor.
+// Same motion as the previous framer-motion `x: [0, '-50%']` / `['-50%', 0]`
+// linear infinite loop, which re-ran on the main thread every frame (motion
+// cannot hardware-accelerate independent `x` transforms).
+// ---------------------------------------------------------------------------
+const MARQUEE_CSS = `
+@keyframes movie-marquee-left { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@keyframes movie-marquee-right { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+`;
+
+// ---------------------------------------------------------------------------
 // INFINITE SLIDER
 // ---------------------------------------------------------------------------
 const InfiniteSlider = ({
@@ -201,10 +211,12 @@ const InfiniteSlider = ({
         style={{ background: `linear-gradient(to left, ${fadeBgColor}, transparent)` }}
       />
 
-      <motion.div
+      <div
         className="flex w-max gap-4 md:gap-6 px-4"
-        animate={{ x: direction === 'left' ? [0, '-50%'] : ['-50%', 0] }}
-        transition={{ repeat: Infinity, repeatType: 'loop', duration, ease: 'linear' }}
+        style={{
+          animation: `movie-marquee-${direction} ${duration}s linear infinite`,
+          willChange: 'transform',
+        }}
       >
         {infiniteItems.map((item, idx) => {
           const key = `${item.id}-${idx}`;
@@ -247,7 +259,7 @@ const InfiniteSlider = ({
             </button>
           );
         })}
-      </motion.div>
+      </div>
     </div>
   );
 };
@@ -258,6 +270,7 @@ const InfiniteSlider = ({
 export default function MovieSlider() {
   return (
     <section className="w-full" aria-label="US IPTV media catalog overview">
+      <style dangerouslySetInnerHTML={{ __html: MARQUEE_CSS }} />
       {/* ROW 1: Movies (Light Background) */}
       <div className="w-full py-12 sm:py-16 bg-[#f4f4f6]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-6">

@@ -34,15 +34,24 @@ export default function Header() {
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const drawerRef = useRef<HTMLDivElement>(null);
 
-  // Scroll detection — passive listener + bail out when value unchanged
+  // Scroll detection — passive listener, rAF-batched (at most one read +
+  // state check per frame), bail out when value unchanged.
   useEffect(() => {
-    const handleScroll = () => {
+    let frame = 0;
+    const update = () => {
+      frame = 0;
       const nextVal = window.scrollY > 20;
       setScrolled((prev) => (prev === nextVal ? prev : nextVal));
     };
-    handleScroll();
+    const handleScroll = () => {
+      if (frame === 0) frame = window.requestAnimationFrame(update);
+    };
+    update();
     window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      if (frame !== 0) window.cancelAnimationFrame(frame);
+    };
   }, []);
 
   // Body scroll lock + mobile-menu-open coordination
