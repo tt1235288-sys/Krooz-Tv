@@ -19,19 +19,25 @@ const SITE_URL = CONSTANTS.SITE_URL;
 // ---------------------------------------------------------------------------
 // FONTS
 // ---------------------------------------------------------------------------
+// Weights in use: 400 body, 500 font-medium, 700 font-bold (font-black /
+// font-extrabold have always resolved to 700 — 800/900 were never loaded;
+// font-semibold now also resolves to 700).
 const poppins = Poppins({
-  weight: ['300', '400', '500', '600', '700'],
+  weight: ['400', '500', '700'],
   subsets: ['latin'],
   variable: '--font-poppins',
   display: 'swap',
 });
 
+// NOTE: --font-montserrat is not consumed by any CSS/className today.
+// preload: false keeps these files off the critical path until it is used.
 const montserrat = Montserrat({
-  weight: ['400', '500', '600', '700', '800', '900'],
-  style: ['normal', 'italic'],
+  weight: ['700', '900'],
+  style: ['normal'],
   subsets: ['latin'],
   variable: '--font-montserrat',
   display: 'swap',
+  preload: false,
 });
 
 // ---------------------------------------------------------------------------
