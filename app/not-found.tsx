@@ -1,6 +1,7 @@
-'use client';
-
+// Server Component — rendered with HTTP 404 by Next.js for notFound() and
+// unmatched routes.
 import Link from 'next/link';
+import Image from 'next/image';
 import { CONSTANTS } from '@/lib/seo';
 import { Home, ArrowLeft, Search, Tv, Film } from 'lucide-react';
 
@@ -9,13 +10,12 @@ export default function NotFound() {
     <div className="flex flex-col min-h-screen relative overflow-hidden justify-center items-center py-20 sm:py-24 md:py-30">
       {/* Background Image with Overlay */}
       <div className="absolute inset-0 z-0">
-        <img
+        <Image
           src="/img/error-404.webp"
           alt="404 error page background for the IPTV Subscription website"
-          className="w-full h-full object-cover opacity-95 brightness-50"
-          onError={(e) => {
-            (e.target as HTMLImageElement).src = "https://images.unsplash.com/photo-1536440136628-849c177e76a1?q=80&w=1920&auto=format";
-          }}
+          fill
+          sizes="100vw"
+          className="object-cover opacity-95 brightness-50"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-[#0b0914]/90 via-[#0b0914]/70 to-[#0b0914]/90" />
       </div>
