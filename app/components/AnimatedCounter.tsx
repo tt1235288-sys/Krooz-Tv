@@ -1,7 +1,11 @@
 'use client';
 
-import { useEffect, useState, useRef } from 'react';
-import { useInView } from 'framer-motion';
+import { useEffect, useState, useRef, useSyncExternalStore } from 'react';
+import { observeOnce } from './inView';
+
+// false during SSR and hydration, true afterwards (no setState in an effect).
+const noopSubscribe = () => () => {};
+const useHydrated = () => useSyncExternalStore(noopSubscribe, () => true, () => false);
 
 export default function AnimatedCounter({ 
   value, 
@@ -17,18 +21,15 @@ export default function AnimatedCounter({
   duration?: number;
 }) {
   const [count, setCount] = useState(0);
-  const [mounted, setMounted] = useState(false);
+  const mounted = useHydrated();
   const ref = useRef<HTMLSpanElement>(null);
-  const isInView = useInView(ref, { once: true, margin: '-50px' });
 
   useEffect(() => {
-    setMounted(true);
-  }, []);
-
-  useEffect(() => {
-    if (isInView && mounted) {
+    const el = ref.current;
+    if (!el || !mounted) return;
+    let animationFrame = 0;
+    const stop = observeOnce(el, () => {
       let startTime: number | null = null;
-      let animationFrame: number;
       const startValue = 0;
       const endValue = value;
 
@@ -47,9 +48,12 @@ export default function AnimatedCounter({
       };
 
       animationFrame = requestAnimationFrame(animate);
-      return () => cancelAnimationFrame(animationFrame);
-    }
-  }, [value, duration, isInView, mounted]);
+    });
+    return () => {
+      stop();
+      cancelAnimationFrame(animationFrame);
+    };
+  }, [value, duration, mounted]);
 
   // Format with Canadian locale standards (en-CA uses comma for thousands, period for decimals)
   const formatValue = (val: number) => {
