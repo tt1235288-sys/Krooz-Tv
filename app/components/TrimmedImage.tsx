@@ -34,7 +34,10 @@ export function trimCandidates(
   sizes: string | undefined
 ): Candidate[] | null {
   if (!srcSet || !sizes || /vw/.test(sizes) || !/\d+w$/.test(srcSet)) return null;
-  const px = [...sizes.matchAll(PX_VALUE)].map((m) => parseFloat(m[1]));
+  // Slot widths only: drop media conditions such as "(max-width: 640px)",
+  // whose px values are viewport breakpoints, not image widths.
+  const slots = sizes.replace(/\([^)]*\)/g, '');
+  const px = [...slots.matchAll(PX_VALUE)].map((m) => parseFloat(m[1]));
   if (px.length === 0) return null;
 
   const all = parseSrcSet(srcSet).sort((a, b) => a.w - b.w);
