@@ -13,7 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // -------------------------------------------------------------------------
   const corePages: MetadataRoute.Sitemap = [
     {
-      url: `${baseUrl}/krooz-tv`,
+      url: baseUrl,
       lastModified: now,
       changeFrequency: 'weekly',
       priority: 1.0,

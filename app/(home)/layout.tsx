@@ -1,24 +1,13 @@
-
-import type { Metadata, Viewport } from 'next';
-import type { CSSProperties } from 'react';
-import { GoogleAnalytics } from '@next/third-parties/google';
-import Header from '../components/Header';
-import FloatingWhatsApp from '../components/FloatingWhatsApp';
-import Footer from '../components/Footer';
-import RouteProgressBar from '../components/RouteProgressBar';
+// app/(home)/layout.tsx
+// Homepage segment layout ("/"). Metadata only — the root layout (app/layout.tsx)
+// already renders <html>, <body>, Header, Footer, analytics and the site-wide
+// Organization + WebSite JSON-LD. Do NOT render those again here.
+import type { Metadata } from 'next';
 import { CONSTANTS } from '@/lib/seo';
 
 const BRAND = CONSTANTS.BRAND_NAME;
 const SITE_URL = CONSTANTS.SITE_URL.replace(/\/$/, '');
-const PAGE_URL = `${SITE_URL}/krooz-tv`;
-
-// ---------------------------------------------------------------------------
-// FONTS — Local system fallback; no Google Fonts build-time requests
-// ---------------------------------------------------------------------------
-const fontVariables = {
-  '--font-poppins': 'Arial, Helvetica, sans-serif',
-  '--font-montserrat': 'Arial, Helvetica, sans-serif',
-} as CSSProperties;
+const PAGE_URL = SITE_URL;
 
 // ---------------------------------------------------------------------------
 // SEO STRINGS
@@ -38,17 +27,7 @@ const SEO_DESCRIPTION = clampDescription(
 );
 
 // ---------------------------------------------------------------------------
-// VIEWPORT
-// ---------------------------------------------------------------------------
-export const viewport: Viewport = {
-  width: 'device-width',
-  initialScale: 1,
-  maximumScale: 5,
-  themeColor: '#0b0914',
-};
-
-// ---------------------------------------------------------------------------
-// GLOBAL METADATA
+// HOMEPAGE METADATA
 // ---------------------------------------------------------------------------
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -205,103 +184,12 @@ export const metadata: Metadata = {
 };
 
 // ---------------------------------------------------------------------------
-// SITE-WIDE SCHEMAS
+// HOMEPAGE LAYOUT — pass-through
 // ---------------------------------------------------------------------------
-const SOCIAL_URLS = Object.values(CONSTANTS.SOCIALS ?? {}).filter(
-  (url): url is string => typeof url === 'string' && url.length > 0
-);
-
-function buildOrganizationSchema() {
-  const schema = {
-    '@context': 'https://schema.org',
-    '@type': 'Organization',
-    '@id': `${SITE_URL}/#organization`,
-    name: BRAND,
-    alternateName: `${BRAND} Streaming`,
-    url: SITE_URL,
-    logo: `${SITE_URL}/img/iptv-logo.webp`,
-    image: `${SITE_URL}/img/structer.webp`,
-
-    description: `${BRAND} is a trusted US IPTV provider with 36,000+ live channels and 120,000+ movies and TV shows in 4K Ultra HD. Setup is guided on live chat, a free trial is available, and pricing is in USD.`,
-
-    contactPoint: {
-      '@type': 'ContactPoint',
-      telephone: CONSTANTS.CONTACT.phone,
-      email: CONSTANTS.CONTACT.email,
-      contactType: 'customer service',
-      availableLanguage: ['English'],
-      areaServed: 'US',
-    },
-
-    ...(SOCIAL_URLS.length > 0 ? { sameAs: SOCIAL_URLS } : {}),
-  };
-
-  return JSON.stringify(schema).replace(/</g, '\\u003c');
-}
-
-function buildWebSiteSchema() {
-  const schema = {
-    '@context': 'https://schema.org',
-    '@type': 'WebSite',
-    '@id': `${SITE_URL}/#website`,
-    url: SITE_URL,
-    name: BRAND,
-    alternateName: `${BRAND} - Best IPTV Service`,
-    publisher: {
-      '@id': `${SITE_URL}/#organization`,
-    },
-    inLanguage: 'en-US',
-  };
-
-  return JSON.stringify(schema).replace(/</g, '\\u003c');
-}
-
-const ORGANIZATION_SCHEMA = buildOrganizationSchema();
-const WEBSITE_SCHEMA = buildWebSiteSchema();
-
-// ---------------------------------------------------------------------------
-// ROOT LAYOUT
-// ---------------------------------------------------------------------------
-export default function RootLayout({
+export default function HomeLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  return (
-    <html
-      lang="en-US"
-      suppressHydrationWarning
-      className="scroll-smooth motion-reduce:scroll-auto"
-    >
-      <body
-        suppressHydrationWarning
-        style={fontVariables}
-        className="antialiased min-h-screen bg-[#0b0914] text-[#f4f4f6] selection:bg-[#ffd000] selection:text-[#0b0914]"
-      >
-        <script
-          type="application/ld+json"
-          id="organization-schema"
-          dangerouslySetInnerHTML={{ __html: ORGANIZATION_SCHEMA }}
-        />
-
-        <script
-          type="application/ld+json"
-          id="website-schema"
-          dangerouslySetInnerHTML={{ __html: WEBSITE_SCHEMA }}
-        />
-
-        <RouteProgressBar />
-
-        <Header />
-
-        <main className="relative z-10">{children}</main>
-
-        <Footer />
-
-        <FloatingWhatsApp />
-
-        <GoogleAnalytics gaId="G-5YBRX123P1" />
-      </body>
-    </html>
-  );
+  return children;
 }

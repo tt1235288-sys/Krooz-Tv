@@ -6,10 +6,12 @@ const nextConfig: NextConfig = {
 
   async redirects() {
     return [
+      // Homepage is served at "/" (app/(home)). The old /krooz-tv URL
+      // 301s to "/" so existing links and indexed URLs consolidate.
       {
-        source: '/',
-        destination: '/krooz-tv',
-        permanent: false,
+        source: '/krooz-tv',
+        destination: '/',
+        statusCode: 301,
       },
     ];
   },
