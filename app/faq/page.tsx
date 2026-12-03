@@ -31,7 +31,6 @@ export const metadata: Metadata = {
   title: `Krooz TV FAQ — Setup, Billing, Devices | ${BRAND}`,
   description: `Answers to common Krooz TV questions: setup on Smart TV and Firestick, free trials, supported devices, USD payment methods, and 24/7 chat support.`,
   alternates: { canonical: `${SITE_URL}/faq` },
-  robots: { index: false, follow: false },
   openGraph: {
     title: `Krooz TV FAQ | ${BRAND}`,
     description: `Everything you need to know about Krooz TV, 4K streaming, Smart TV setup, and secure USD payments.`,
