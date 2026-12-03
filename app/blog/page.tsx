@@ -291,6 +291,9 @@ function BlogCard({ post, eager = false }: { post: any; eager?: boolean }) {
           width={800}
           height={500}
           loading={eager ? 'eager' : 'lazy'}
+          // React 19 SSR auto-preloads every non-lazy <img>; "low" opts these
+          // out so the featured image stays the only preload on the route.
+          fetchPriority={eager ? 'low' : undefined}
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
           className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 ease-out"
         />
