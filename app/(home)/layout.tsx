@@ -3,7 +3,7 @@
 // already renders <html>, <body>, Header, Footer, analytics and the site-wide
 // Organization + WebSite JSON-LD. Do NOT render those again here.
 import type { Metadata } from 'next';
-import { CONSTANTS } from '@/lib/seo';
+import { CONSTANTS, truncateAtWord } from '@/lib/seo';
 
 const BRAND = CONSTANTS.BRAND_NAME;
 const SITE_URL = CONSTANTS.SITE_URL.replace(/\/$/, '');
@@ -12,8 +12,8 @@ const PAGE_URL = SITE_URL;
 // ---------------------------------------------------------------------------
 // SEO STRINGS
 // ---------------------------------------------------------------------------
-const clampTitle = (s: string, max = 60): string =>
-  s.length <= max ? s : s.slice(0, max - 1).trimEnd() + '…';
+// Word-boundary truncation (never cuts mid-word) — see lib/seo.ts
+const clampTitle = (s: string, max = 60): string => truncateAtWord(s, max);
 
 const clampDescription = (s: string, max = 160): string =>
   s.length <= max ? s : s.slice(0, max - 3).trimEnd() + '...';
@@ -32,9 +32,9 @@ const SEO_DESCRIPTION = clampDescription(
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
 
+  // absolute: SEO_TITLE already contains the brand; skip the root template.
   title: {
-    default: SEO_TITLE,
-    template: `%s | ${BRAND}`,
+    absolute: SEO_TITLE,
   },
 
   description: SEO_DESCRIPTION,

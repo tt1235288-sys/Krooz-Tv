@@ -105,6 +105,29 @@ export const CONSTANTS = {
 };
 
 // ---------------------------------------------------------------------------
+// TITLE HELPERS
+// ---------------------------------------------------------------------------
+// Root layout applies the title template `%s | ${BRAND_NAME}` (11 chars).
+export const TITLE_MAX = 60;
+export const BRAND_TITLE_SUFFIX = ` | ${BRAND_NAME}`;
+
+/**
+ * Truncate at a word boundary so the result (including the ellipsis) is at
+ * most `max` characters. Never cuts mid-word; strips dangling separators.
+ */
+export const truncateAtWord = (s: string, max: number = TITLE_MAX): string => {
+  const text = s.trim();
+  if (text.length <= max) return text;
+  const slice = text.slice(0, max - 1); // leave room for "…"
+  const lastSpace = slice.lastIndexOf(' ');
+  const base = lastSpace > max * 0.5 ? slice.slice(0, lastSpace) : slice;
+  return base.replace(/[\s|\-—–&,:;/]+$/u, '') + '…';
+};
+
+const containsBrand = (s: string): boolean =>
+  s.toLowerCase().includes(BRAND_NAME.toLowerCase());
+
+// ---------------------------------------------------------------------------
 // SEO METADATA GENERATOR
 // ---------------------------------------------------------------------------
 export const generateSEOMetadata = (
@@ -117,10 +140,24 @@ export const generateSEOMetadata = (
     description ||
     `Stream with Krooz TV — 20,000+ live channels, NFL, NBA, MLB and movies in 4K across the USA. Start your risk-free Krooz IPTV trial on Firestick today!`;
 
-  // Enforces strict 50-60 character count for meta titles
-  const defaultTitle = `${pageName} | ${BRAND_NAME} - Best IPTV Service USA`;
-  const formattedTitle =
-    defaultTitle.length > 60 ? defaultTitle.substring(0, 60) : defaultTitle;
+  // Brand appears exactly once in the rendered <title>:
+  //  - pageName without the brand -> plain string, root template appends
+  //    " | Krooz TV". The " - Best IPTV Service USA" suffix is kept only
+  //    when it fits the 60-char budget.
+  //  - pageName already containing the brand -> title.absolute (no template).
+  let title: Metadata['title'];
+  let fullTitle: string;
+  if (containsBrand(pageName)) {
+    fullTitle = truncateAtWord(pageName, TITLE_MAX);
+    title = { absolute: fullTitle };
+  } else {
+    const budget = TITLE_MAX - BRAND_TITLE_SUFFIX.length;
+    const withSuffix = `${pageName} - Best IPTV Service USA`;
+    const segment =
+      withSuffix.length <= budget ? withSuffix : truncateAtWord(pageName, budget);
+    title = segment;
+    fullTitle = `${segment}${BRAND_TITLE_SUFFIX}`;
+  }
 
   const fullCanonicalUrl =
     path === '/'
@@ -128,7 +165,7 @@ export const generateSEOMetadata = (
       : `${SITE_URL}${path.startsWith('/') ? path : `/${path}`}`;
 
   return {
-    title: formattedTitle,
+    title,
     description: defaultDescription,
     keywords: [
       ...CONSTANTS.PRIMARY_KEYWORDS,
@@ -144,7 +181,7 @@ export const generateSEOMetadata = (
       },
     },
     openGraph: {
-      title: formattedTitle,
+      title: fullTitle,
       description: defaultDescription,
       url: fullCanonicalUrl,
       siteName: BRAND_NAME,
@@ -161,7 +198,7 @@ export const generateSEOMetadata = (
     },
     twitter: {
       card: 'summary_large_image',
-      title: formattedTitle,
+      title: fullTitle,
       description: defaultDescription,
       images: [`${SITE_URL}/img/og-image.webp`],
     },

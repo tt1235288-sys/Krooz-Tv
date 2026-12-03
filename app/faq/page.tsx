@@ -28,11 +28,11 @@ const BRAND = CONSTANTS.BRAND_NAME;
 // SEO — non-indexable conversion/utility page per project spec
 // ---------------------------------------------------------------------------
 export const metadata: Metadata = {
-  title: `Krooz TV FAQ — Setup, Billing, Devices | ${BRAND}`,
+  title: { absolute: `Krooz TV FAQ — Setup, Billing, Devices` },
   description: `Answers to common Krooz TV questions: setup on Smart TV and Firestick, free trials, supported devices, USD payment methods, and 24/7 chat support.`,
   alternates: { canonical: `${SITE_URL}/faq` },
   openGraph: {
-    title: `Krooz TV FAQ | ${BRAND}`,
+    title: `Krooz TV FAQ — Setup, Billing, Devices`,
     description: `Everything you need to know about Krooz TV, 4K streaming, Smart TV setup, and secure USD payments.`,
     url: `${SITE_URL}/faq`,
     type: 'website',

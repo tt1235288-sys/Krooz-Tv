@@ -35,7 +35,7 @@ const BRAND = CONSTANTS.BRAND_NAME;
 // SEO
 // ---------------------------------------------------------------------------
 export const metadata: Metadata = {
-  title: `IPTV Subscription Plans & Pricing — 4K Subscriptions | ${BRAND}`,
+  title: `IPTV Subscription Plans & Pricing — 4K Subscriptions`,
   description:
     'Compare IPTV Subscription plans: 36,000+ live channels, 120,000+ movies and shows in 4K. USD pricing, no lock-in contract, free 24-hour trial, chat setup.',
   openGraph: {

@@ -11,7 +11,7 @@ import Header from './components/Header';
 import FloatingWhatsApp from './components/FloatingWhatsApp';
 import Footer from './components/Footer';
 import RouteProgressBar from './components/RouteProgressBar';
-import { CONSTANTS } from '@/lib/seo';
+import { CONSTANTS, truncateAtWord } from '@/lib/seo';
 
 const BRAND = CONSTANTS.BRAND_NAME;
 const SITE_URL = CONSTANTS.SITE_URL;
@@ -43,8 +43,8 @@ const montserrat = Montserrat({
 // ---------------------------------------------------------------------------
 // SEO STRINGS
 // ---------------------------------------------------------------------------
-const clampTitle = (s: string, max = 60): string =>
-  s.length <= max ? s : s.slice(0, max - 1).trimEnd() + '…';
+// Word-boundary truncation (never cuts mid-word) — see lib/seo.ts
+const clampTitle = (s: string, max = 60): string => truncateAtWord(s, max);
 
 const clampDescription = (s: string, max = 160): string =>
   s.length <= max ? s : s.slice(0, max - 3).trimEnd() + '...';

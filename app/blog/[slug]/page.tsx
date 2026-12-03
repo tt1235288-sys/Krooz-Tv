@@ -5,7 +5,7 @@
 //    hoisted constants, dedupe word count, aria-hidden decorative icons.
 
 import { blogPosts } from '@/lib/blog';
-import { CONSTANTS } from '@/lib/seo';
+import { CONSTANTS, truncateAtWord } from '@/lib/seo';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -49,8 +49,8 @@ const HERO_GRID_STYLE = {
 // ---------------------------------------------------------------------------
 // Helpers
 // ---------------------------------------------------------------------------
-const clampTitle = (s: string, max = 60): string =>
-  s.length <= max ? s : s.slice(0, max - 1).trimEnd() + '…';
+// Word-boundary truncation (never cuts mid-word) — see lib/seo.ts
+const clampTitle = (s: string, max = 60): string => truncateAtWord(s, max);
 
 const clampDescription = (s: string, max = 160): string =>
   s.length <= max ? s : s.slice(0, max - 3).trimEnd() + '...';

@@ -1,12 +1,12 @@
 // app/pricing/layout.tsx
 import type { Metadata } from 'next';
-import { CONSTANTS } from '@/lib/seo';
+import { CONSTANTS, truncateAtWord } from '@/lib/seo';
 
 // ---------------------------------------------------------------------------
 // SEO SAFETY HELPERS — enforce char limits
 // ---------------------------------------------------------------------------
-const clampTitle = (s: string, max = 60): string =>
-  s.length <= max ? s : s.slice(0, max - 1).trimEnd() + '…';
+// Word-boundary truncation (never cuts mid-word) — see lib/seo.ts
+const clampTitle = (s: string, max = 60): string => truncateAtWord(s, max);
 
 const clampDescription = (s: string, max = 160): string =>
   s.length <= max ? s : s.slice(0, max - 3).trimEnd() + '...';

@@ -7,7 +7,7 @@ import { Metadata } from 'next';
 import Link from 'next/link';
 import Image from 'next/image';
 import { blogPosts } from '@/lib/blog';
-import { CONSTANTS } from '@/lib/seo';
+import { CONSTANTS, truncateAtWord } from '@/lib/seo';
 import {
   ArrowRight,
   Clock,
@@ -32,8 +32,8 @@ const POSTS_PER_PAGE = 6;
 // ---------------------------------------------------------------------------
 // SEO SAFETY HELPERS
 // ---------------------------------------------------------------------------
-const clampTitle = (s: string, max = 60): string =>
-  s.length <= max ? s : s.slice(0, max - 1).trimEnd() + '…';
+// Word-boundary truncation (never cuts mid-word) — see lib/seo.ts
+const clampTitle = (s: string, max = 60): string => truncateAtWord(s, max);
 
 const clampDescription = (s: string, max = 160): string =>
   s.length <= max ? s : s.slice(0, max - 3).trimEnd() + '...';
