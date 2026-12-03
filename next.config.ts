@@ -24,15 +24,11 @@ const nextConfig: NextConfig = {
     ignoreBuildErrors: false,
   },
 
-  // Allow access to remote image placeholder.
   images: {
+    formats: ['image/avif', 'image/webp'],
+    // images.unsplash.com: testimonial avatars on the homepage.
+    // (picsum.photos removed — only referenced by the unused lib/channels.ts.)
     remotePatterns: [
-      {
-        protocol: 'https',
-        hostname: 'picsum.photos',
-        port: '',
-        pathname: '/**',
-      },
       {
         protocol: 'https',
         hostname: 'images.unsplash.com',
@@ -43,7 +39,6 @@ const nextConfig: NextConfig = {
   },
 
   output: 'standalone',
-  transpilePackages: ['motion'],
 
   webpack: (config, { dev }) => {
     // HMR is disabled in AI Studio via DISABLE_HMR env var.
