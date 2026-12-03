@@ -16,6 +16,30 @@ const nextConfig: NextConfig = {
     ];
   },
 
+  // ---------------------------------------------------------------------------
+  // RESPONSE HEADER CONTRACT (single source: this function; there is no
+  // middleware.ts and no vercel.json "headers" block — keep it that way so
+  // headers are decided at build time with zero per-request cost).
+  //
+  //  Production host (krooziptv.us / www):
+  //    - NO X-Robots-Tag. Indexing is controlled per page by <meta name="robots">
+  //      from the metadata API (index,follow on all sitemap URLs; Next adds
+  //      noindex to 404/error responses itself).
+  //    - Caching: Next/Vercel defaults. Static + ISR pages get
+  //      s-maxage + stale-while-revalidate; /_next/static/* is immutable;
+  //      /_next/image is cached by the optimizer. Do not add a global
+  //      Cache-Control here: it would override those per-route values.
+  //  *.vercel.app hosts (preview URLs and the production alias):
+  //    - X-Robots-Tag: noindex, nofollow (rule 1 below).
+  //  Non-production Vercel builds (VERCEL_ENV = preview | development):
+  //    - X-Robots-Tag: noindex, nofollow on every host (rule 2 below).
+  //  Redirects: /krooz-tv -> / is a 301 (redirects() above), never 308.
+  //
+  // Verify after deploy:
+  //   curl -sI https://krooziptv.us/            -> 200, no x-robots-tag
+  //   curl -sI https://<project>.vercel.app/    -> x-robots-tag: noindex, nofollow
+  //   curl -sI https://krooziptv.us/krooz-tv    -> 301, location: /
+  // ---------------------------------------------------------------------------
   // Keep non-canonical hosts out of the index:
   //  - any *.vercel.app hostname (preview URLs AND the production alias)
   //  - every request on non-production Vercel builds (VERCEL_ENV=preview/development)
