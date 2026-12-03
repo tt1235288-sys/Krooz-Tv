@@ -106,101 +106,25 @@ export const metadata: Metadata = {
 };
 
 // ---------------------------------------------------------------------------
-// JSON-LD SCHEMA — HowTo + FAQPage + Breadcrumbs (Pure Informational)
+// JSON-LD SCHEMA — WebPage + FAQPage + Breadcrumbs (Pure Informational)
+// HowTo removed: Google retired HowTo rich results in 2023. The visible
+// step-by-step content on the page is unchanged.
 // ---------------------------------------------------------------------------
 const SetupPageSchema = () => {
   const jsonLd = {
     '@context': 'https://schema.org',
     '@graph': [
-      // HOW TO SCHEMA
+      // WEBPAGE
       {
-        '@type': 'HowTo',
-        '@id': `${PAGE_URL}/#howto`,
-        name: `How to Set Up ${BRAND} on Any Device in the USA`,
-        description: `Complete step by step installation guide for ${BRAND} on Firestick, Smart TV, Android, Apple TV, and PC or Mac. Guided chat setup and a free 24 hour trial.`,
-        totalTime: 'PT10M',
-        estimatedCost: {
-          '@type': 'MonetaryAmount',
-          currency: 'USD',
-          value: '39.00',
-        },
-        image: {
-          '@type': 'ImageObject',
-          url: `${SITE_URL}/img/structer.webp`,
-          width: 1200,
-          height: 630,
-        },
-        supply: [
-          {
-            '@type': 'HowToSupply',
-            name: 'Smart TV, Firestick, Android TV, Apple TV, or PC or Mac',
-          },
-          {
-            '@type': 'HowToSupply',
-            name: 'Stable internet connection (minimum 15 Mbps, 30 Mbps for 4K)',
-          },
-          {
-            '@type': 'HowToSupply',
-            name: `Active ${BRAND} subscription or free trial`,
-          },
-        ],
-        tool: [
-          {
-            '@type': 'HowToTool',
-            name: 'IBO Player Pro (recommended IPTV player)',
-          },
-          {
-            '@type': 'HowToTool',
-            name: 'Live chat (for 24/7 setup support)',
-          },
-        ],
-        step: [
-          {
-            '@type': 'HowToStep',
-            position: 1,
-            name: 'Choose Your Plan',
-            text: `Visit the pricing page and select a ${BRAND} subscription. Choose 3, 6, or 12 months with 1, 2, or 3 simultaneous screens. Pricing is in US dollars.`,
-            url: `${SITE_URL}/pricing`,
-          },
-          {
-            '@type': 'HowToStep',
-            position: 2,
-            name: 'Contact Support on Chat',
-            text: 'Message our team on chat. We confirm pricing in USD, send a secure payment link, and walk you through the setup from start to finish.',
-            url: CONSTANTS.CONTACT?.whatsappUrl || '#',
-          },
-          {
-            '@type': 'HowToStep',
-            position: 3,
-            name: 'Download IBO Player Pro',
-            text: 'Install IBO Player Pro, one of the fastest and most stable IPTV players for Firestick, Smart TVs, Apple devices, and PC or Mac.',
-            url: 'https://iboplayer.pro/',
-          },
-          {
-            '@type': 'HowToStep',
-            position: 4,
-            name: 'Choose Auto or Manual Setup',
-            text: 'Choose Auto Setup where our team activates remotely using your Device Key, or Manual Setup where you enter the M3U URL or Xtream Codes credentials we send you on chat.',
-          },
-          {
-            '@type': 'HowToStep',
-            position: 5,
-            name: 'Load Content in 1 to 2 Minutes',
-            text: 'Once activated, IBO Player Pro automatically loads your full channel list, movies and TV shows library, and 7 day EPG guide.',
-          },
-          {
-            '@type': 'HowToStep',
-            position: 6,
-            name: 'Test on Your Free Trial',
-            text: 'Try everything on the free 24 hour trial. Check the picture quality, sport lineup, and playback on your device before you upgrade to a paid plan.',
-          },
-          {
-            '@type': 'HowToStep',
-            position: 7,
-            name: `Start Streaming ${BRAND}`,
-            text: 'Enjoy instant access to 36,000+ live channels and 120,000+ movies and TV shows in 4K quality. Sport coverage includes NFL Sunday, NBA, MLB, NHL, college football, and Formula 1.',
-          },
-        ],
+        '@type': 'WebPage',
+        '@id': `${PAGE_URL}/#webpage`,
+        url: PAGE_URL,
+        name: PAGE_TITLE,
+        description: PAGE_DESCRIPTION,
+        inLanguage: CONSTANTS.LANGUAGE,
+        isPartOf: { '@id': `${SITE_URL}/#website` },
+        about: { '@id': `${SITE_URL}/#organization` },
+        breadcrumb: { '@id': `${PAGE_URL}/#breadcrumb` },
       },
 
       // FAQ SCHEMA

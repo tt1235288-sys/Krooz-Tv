@@ -1,9 +1,10 @@
 // app/(home)/layout.tsx
-// Homepage segment layout ("/"). Metadata only — the root layout (app/layout.tsx)
+// Homepage segment layout ("/"). Metadata + WebPage/Service JSON-LD only — the root layout (app/layout.tsx)
 // already renders <html>, <body>, Header, Footer, analytics and the site-wide
 // Organization + WebSite JSON-LD. Do NOT render those again here.
 import type { Metadata } from 'next';
 import { CONSTANTS, truncateAtWord } from '@/lib/seo';
+import { HomeServiceSchema } from '../components/PageSchemas';
 
 const BRAND = CONSTANTS.BRAND_NAME;
 const SITE_URL = CONSTANTS.SITE_URL.replace(/\/$/, '');
@@ -191,5 +192,10 @@ export default function HomeLayout({
 }: {
   children: React.ReactNode;
 }) {
-  return children;
+  return (
+    <>
+      <HomeServiceSchema name={SEO_TITLE} description={SEO_DESCRIPTION} />
+      {children}
+    </>
+  );
 }

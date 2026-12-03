@@ -4,6 +4,92 @@ import { CONSTANTS } from '@/lib/seo';
 
 const SITE_URL = `https://${CONSTANTS.DOMAIN}`;
 
+// Plan offers shared by the homepage Product and Service nodes.
+const PLAN_OFFERS = [
+  {
+    '@type': 'Offer',
+    name: '1 Screen - 3 Months',
+    price: '39.00',
+    priceCurrency: 'USD',
+    priceValidUntil: '2027-12-31',
+    availability: 'https://schema.org/InStock',
+    url: `${SITE_URL}/pricing`,
+  },
+  {
+    '@type': 'Offer',
+    name: '1 Screen - 6 Months',
+    price: '49.00',
+    priceCurrency: 'USD',
+    priceValidUntil: '2027-12-31',
+    availability: 'https://schema.org/InStock',
+    url: `${SITE_URL}/pricing`,
+  },
+  {
+    '@type': 'Offer',
+    name: '1 Screen - 12 Months',
+    price: '69.00',
+    priceCurrency: 'USD',
+    priceValidUntil: '2027-12-31',
+    availability: 'https://schema.org/InStock',
+    url: `${SITE_URL}/pricing`,
+  },
+  {
+    '@type': 'Offer',
+    name: '2 Screens - 3 Months',
+    price: '45.00',
+    priceCurrency: 'USD',
+    priceValidUntil: '2027-12-31',
+    availability: 'https://schema.org/InStock',
+    url: `${SITE_URL}/pricing`,
+  },
+  {
+    '@type': 'Offer',
+    name: '2 Screens - 6 Months',
+    price: '65.00',
+    priceCurrency: 'USD',
+    priceValidUntil: '2027-12-31',
+    availability: 'https://schema.org/InStock',
+    url: `${SITE_URL}/pricing`,
+  },
+  {
+    '@type': 'Offer',
+    name: '2 Screens - 12 Months',
+    price: '89.00',
+    priceCurrency: 'USD',
+    priceValidUntil: '2027-12-31',
+    availability: 'https://schema.org/InStock',
+    url: `${SITE_URL}/pricing`,
+  },
+  {
+    '@type': 'Offer',
+    name: '3 Screens - 3 Months',
+    price: '59.00',
+    priceCurrency: 'USD',
+    priceValidUntil: '2027-12-31',
+    availability: 'https://schema.org/InStock',
+    url: `${SITE_URL}/pricing`,
+  },
+  {
+    '@type': 'Offer',
+    name: '3 Screens - 6 Months',
+    price: '79.00',
+    priceCurrency: 'USD',
+    priceValidUntil: '2027-12-31',
+    availability: 'https://schema.org/InStock',
+    url: `${SITE_URL}/pricing`,
+  },
+  {
+    '@type': 'Offer',
+    name: '3 Screens - 12 Months',
+    price: '99.00',
+    priceCurrency: 'USD',
+    priceValidUntil: '2027-12-31',
+    availability: 'https://schema.org/InStock',
+    url: `${SITE_URL}/pricing`,
+  },
+];
+
+
 export function ProductSchema() {
   const commonOfferDefaults = {
     validFrom: '2026-01-01',
@@ -70,98 +156,8 @@ export function ProductSchema() {
       bestRating: '5',
       worstRating: '1',
     },
-    offers: [
-      {
-        '@type': 'Offer',
-        name: '1 Screen - 3 Months',
-        price: '39.00',
-        priceCurrency: 'USD',
-        priceValidUntil: '2027-12-31',
-        availability: 'https://schema.org/InStock',
-        url: `${SITE_URL}/pricing`,
-        ...commonOfferDefaults,
-      },
-      {
-        '@type': 'Offer',
-        name: '1 Screen - 6 Months',
-        price: '49.00',
-        priceCurrency: 'USD',
-        priceValidUntil: '2027-12-31',
-        availability: 'https://schema.org/InStock',
-        url: `${SITE_URL}/pricing`,
-        ...commonOfferDefaults,
-      },
-      {
-        '@type': 'Offer',
-        name: '1 Screen - 12 Months',
-        price: '69.00',
-        priceCurrency: 'USD',
-        priceValidUntil: '2027-12-31',
-        availability: 'https://schema.org/InStock',
-        url: `${SITE_URL}/pricing`,
-        ...commonOfferDefaults,
-      },
-      {
-        '@type': 'Offer',
-        name: '2 Screens - 3 Months',
-        price: '45.00',
-        priceCurrency: 'USD',
-        priceValidUntil: '2027-12-31',
-        availability: 'https://schema.org/InStock',
-        url: `${SITE_URL}/pricing`,
-        ...commonOfferDefaults,
-      },
-      {
-        '@type': 'Offer',
-        name: '2 Screens - 6 Months',
-        price: '65.00',
-        priceCurrency: 'USD',
-        priceValidUntil: '2027-12-31',
-        availability: 'https://schema.org/InStock',
-        url: `${SITE_URL}/pricing`,
-        ...commonOfferDefaults,
-      },
-      {
-        '@type': 'Offer',
-        name: '2 Screens - 12 Months',
-        price: '89.00',
-        priceCurrency: 'USD',
-        priceValidUntil: '2027-12-31',
-        availability: 'https://schema.org/InStock',
-        url: `${SITE_URL}/pricing`,
-        ...commonOfferDefaults,
-      },
-      {
-        '@type': 'Offer',
-        name: '3 Screens - 3 Months',
-        price: '59.00',
-        priceCurrency: 'USD',
-        priceValidUntil: '2027-12-31',
-        availability: 'https://schema.org/InStock',
-        url: `${SITE_URL}/pricing`,
-        ...commonOfferDefaults,
-      },
-      {
-        '@type': 'Offer',
-        name: '3 Screens - 6 Months',
-        price: '79.00',
-        priceCurrency: 'USD',
-        priceValidUntil: '2027-12-31',
-        availability: 'https://schema.org/InStock',
-        url: `${SITE_URL}/pricing`,
-        ...commonOfferDefaults,
-      },
-      {
-        '@type': 'Offer',
-        name: '3 Screens - 12 Months',
-        price: '99.00',
-        priceCurrency: 'USD',
-        priceValidUntil: '2027-12-31',
-        availability: 'https://schema.org/InStock',
-        url: `${SITE_URL}/pricing`,
-        ...commonOfferDefaults,
-      },
-    ],
+    // Same output as before: base offers + commonOfferDefaults.
+    offers: PLAN_OFFERS.map((offer) => ({ ...offer, ...commonOfferDefaults })),
   };
 
   return (
@@ -248,6 +244,51 @@ export function FAQSchema() {
     <script
       type="application/ld+json"
       dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+    />
+  );
+}
+
+// Homepage WebPage + Service. Service mirrors the /reseller Service node; its
+// offers carry no shipping/return fields (digital subscription).
+export function HomeServiceSchema({
+  name,
+  description,
+}: {
+  name: string;
+  description: string;
+}) {
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'WebPage',
+        '@id': `${SITE_URL}/#webpage`,
+        url: SITE_URL,
+        name,
+        description,
+        inLanguage: CONSTANTS.LANGUAGE,
+        isPartOf: { '@id': `${SITE_URL}/#website` },
+        about: { '@id': `${SITE_URL}/#organization` },
+        mainEntity: { '@id': `${SITE_URL}/#service` },
+      },
+      {
+        '@type': 'Service',
+        '@id': `${SITE_URL}/#service`,
+        name: `${CONSTANTS.BRAND_NAME} Subscription`,
+        serviceType: 'IPTV Subscription',
+        description,
+        provider: { '@id': `${SITE_URL}/#organization` },
+        areaServed: { '@type': 'Country', name: 'United States' },
+        url: SITE_URL,
+        offers: PLAN_OFFERS,
+      },
+    ],
+  };
+
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
     />
   );
 }
