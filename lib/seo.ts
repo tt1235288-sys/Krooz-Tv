@@ -57,11 +57,15 @@ export const CONSTANTS = {
   ],
 
   // Business Contact Details
-  // NOTE: phone/email/socials below are placeholders shown in the UI. They are
-  // deliberately NOT emitted in JSON-LD. Do not add them to schema until real.
+  // NOTE: phone is real and is emitted in JSON-LD (CONTACT_POINT below).
+  // email/socials are still placeholders shown in the UI and are deliberately
+  // NOT emitted in JSON-LD. Do not add them to schema until real.
+  // whatsapp / whatsappUrl feed the WhatsApp link builders: keep them separate
+  // from phone / phoneE164 (display + schema only).
   CONTACT: {
     email: 'support@krooziptv.us', // ⚠️ Replace with your real support email
-    phone: '+1 555 010 0199', // ⚠️ Replace with your real US number
+    phone: '+1 (818) 855-4207', // display string (UI)
+    phoneE164: '+18188554207', // schema.org telephone
     whatsapp: '+1 555 010 0199', // ⚠️ Replace with your real WhatsApp number
     whatsappUrl: 'https://support-tv.online', // ⚠️ Replace with your real wa.me link
     supportHours: '24/7 US Customer Support via Email and Live Chat',
@@ -231,6 +235,15 @@ export const generateSEOMetadata = (
 // ---------------------------------------------------------------------------
 // JSON-LD SCHEMA GENERATOR — Organization
 // ---------------------------------------------------------------------------
+/** Organization contactPoint: phone only (email has no MX yet, no socials). */
+export const CONTACT_POINT = {
+  '@type': 'ContactPoint',
+  telephone: CONSTANTS.CONTACT.phoneE164,
+  contactType: 'customer support',
+  areaServed: 'US',
+  availableLanguage: 'English',
+} as const;
+
 export const generateOrganizationSchema = () => {
   return {
     '@context': 'https://schema.org',
@@ -245,7 +258,8 @@ export const generateOrganizationSchema = () => {
       '@type': 'PostalAddress',
       addressCountry: ADDRESS_COUNTRY,
     },
-    // contactPoint / sameAs omitted — placeholder values (see CONTACT note).
+    contactPoint: CONTACT_POINT,
+    // sameAs omitted — SOCIALS are placeholders (see CONTACT note).
   };
 };
 

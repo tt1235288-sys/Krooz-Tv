@@ -11,7 +11,7 @@ import Header from './components/Header';
 import FloatingWhatsApp from './components/FloatingWhatsApp';
 import Footer from './components/Footer';
 import RouteProgressBar from './components/RouteProgressBar';
-import { CONSTANTS, truncateAtWord } from '@/lib/seo';
+import { CONSTANTS, CONTACT_POINT, truncateAtWord } from '@/lib/seo';
 
 const BRAND = CONSTANTS.BRAND_NAME;
 const SITE_URL = CONSTANTS.SITE_URL;
@@ -186,9 +186,9 @@ function buildOrganizationSchema() {
     logo: `${SITE_URL}/img/iptv-logo.webp`,
     image: `${SITE_URL}/img/structer.webp`,
     description: `${BRAND} is a trusted US IPTV provider with 36,000+ live channels and 120,000+ movies and TV shows in 4K Ultra HD. Setup is guided on live chat, a free trial is available, and pricing is in USD.`,
-    // contactPoint / sameAs intentionally omitted: CONSTANTS.CONTACT phone
-    // (+1 555 fictional range), email (domain has no MX record) and SOCIALS
-    // are placeholders. Re-add only with verified values.
+    contactPoint: CONTACT_POINT,
+    // email (domain has no MX record) and sameAs (SOCIALS are placeholders)
+    // intentionally omitted. Re-add only with verified values.
   };
   return JSON.stringify(schema).replace(/</g, '\\u003c');
 }
