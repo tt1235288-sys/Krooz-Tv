@@ -379,8 +379,8 @@ export default async function ChannelCategoryPage({ params }: Props) {
         '@id': `${SITE_URL}/channels/${category.slug}/#breadcrumb`,
         itemListElement: [
           { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL },
-          { '@type': 'ListItem', position: 2, name: 'Channels', item: `${SITE_URL}/#channels` },
-          { '@type': 'ListItem', position: 3, name: category.name, item: `${SITE_URL}/channels/${category.slug}` },
+          // No "Channels" level: there is no /channels index route (was /#channels).
+          { '@type': 'ListItem', position: 2, name: category.name, item: `${SITE_URL}/channels/${category.slug}` },
         ],
       },
       {
