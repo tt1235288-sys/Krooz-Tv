@@ -66,14 +66,18 @@ export default function Header() {
     };
   }, [isOpen]);
 
-  // Close drawer on route change
-  useEffect(() => {
+  // Close drawer on route change. Adjusting state during render (instead of
+  // in an effect) avoids an extra commit with the stale open drawer.
+  const [prevPathname, setPrevPathname] = useState(pathname);
+  if (prevPathname !== pathname) {
+    setPrevPathname(pathname);
     setIsOpen(false);
-  }, [pathname]);
+  }
 
   // Escape to close + focus trap + restore focus on close
   useEffect(() => {
     if (!isOpen) return;
+    const menuButton = menuButtonRef.current;
 
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
@@ -112,7 +116,7 @@ export default function Header() {
       document.removeEventListener('keydown', handleKeyDown);
       window.clearTimeout(focusTimer);
       // Restore focus to the toggle button when the drawer closes
-      menuButtonRef.current?.focus();
+      menuButton?.focus();
     };
   }, [isOpen]);
 
