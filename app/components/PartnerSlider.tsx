@@ -6,7 +6,7 @@
 // ✅ Unique alt text per image — no duplicate-content patterns.
 // ✅ CSS marquee = composited animation, zero JS per frame.
 
-import Image from 'next/image';
+import TrimmedImage from './TrimmedImage';
 import { useEffect } from 'react';
 
 // ---------------------------------------------------------------------------
@@ -144,7 +144,7 @@ function MarqueeRow({
               className={`flex items-center justify-center min-w-[120px] md:min-w-[150px] transition-all duration-300 shrink-0 ${logoFx}`}
             >
               <div className="relative w-20 h-20 md:w-28 md:h-28 flex items-center justify-center">
-                <Image
+                <TrimmedImage
                   src={item.imagePath}
                   alt={item.alt}
                   width={item.width}

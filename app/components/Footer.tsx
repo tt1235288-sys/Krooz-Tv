@@ -6,6 +6,7 @@
 
 import Link from 'next/link';
 import Image from 'next/image';
+import TrimmedImage from './TrimmedImage';
 import type { ReactElement } from 'react';
 import { CONSTANTS } from '@/lib/seo';
 import { channelsData } from '@/lib/channels-data';
@@ -238,7 +239,7 @@ export default function Footer() {
                 className="relative h-10 w-16 shrink-0 rounded-lg border border-[#ffd000]/50 bg-[#0b0914] backdrop-blur-sm p-1 shadow-sm hover:scale-105 hover:bg-[#ffd000]/30 hover:border-[#ffd000] transition-all duration-200"
                 title={item.name}
               >
-                <Image
+                <TrimmedImage
                   src={item.icon}
                   alt={item.name}
                   fill

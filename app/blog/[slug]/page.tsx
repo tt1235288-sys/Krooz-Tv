@@ -9,6 +9,7 @@ import { CONSTANTS, truncateAtWord } from '@/lib/seo';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image';
+import TrimmedImage from '../../components/TrimmedImage';
 import {
   ArrowLeft,
   Calendar,
@@ -573,7 +574,7 @@ export default async function BlogPostPage({ params }: Props) {
             <div className="absolute top-0 right-0 w-24 h-24 bg-[#0a2540]/10 rounded-bl-[3rem] pointer-events-none" />
             <div className="flex flex-col sm:flex-row items-center sm:items-start gap-5 md:gap-6 text-center sm:text-left relative z-10">
               <div className="relative w-20 h-20 md:w-24 md:h-24 rounded-full overflow-hidden border-4 border-[#0a2540] shadow-xl flex-shrink-0">
-                <Image
+                <TrimmedImage
                   src="/img/profile.webp"
                   alt={`${post.author} - IPTV Streaming Specialist`}
                   fill

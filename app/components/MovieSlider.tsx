@@ -1,7 +1,7 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import Image from 'next/image';
+import TrimmedImage from './TrimmedImage';
 import { useState, useMemo } from 'react';
 
 // ---------------------------------------------------------------------------
@@ -224,7 +224,7 @@ const InfiniteSlider = ({
                 style={{ borderColor: cardBorderColor }}
               >
                 {!failedImages[key] ? (
-                  <Image
+                  <TrimmedImage
                     src={`${item.imagePath}.webp`}
                     alt={item.alt}
                     width={208}

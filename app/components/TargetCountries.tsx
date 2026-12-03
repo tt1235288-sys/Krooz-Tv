@@ -1,6 +1,6 @@
 'use client';
 
-import Image from 'next/image';
+import TrimmedImage from './TrimmedImage';
 
 export default function CountryFlagsBar() {
   const countries = [
@@ -35,7 +35,7 @@ export default function CountryFlagsBar() {
                   className="flex items-center justify-center gap-2.5 group cursor-default transition-transform duration-300 hover:scale-105 w-full"
                 >
                   <div className="relative w-7 h-7 sm:w-8 sm:h-8 md:w-9 md:h-9 rounded-full overflow-hidden shrink-0 shadow-md ring-2 ring-[#e5e7eb] group-hover:ring-[#0a2540] transition-all duration-300">
-                    <Image
+                    <TrimmedImage
                       src={c.flagSrc}
                       alt={`${c.name} flag`}
                       fill
