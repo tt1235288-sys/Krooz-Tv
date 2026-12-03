@@ -4,8 +4,10 @@ import { useEffect, useState, Suspense, useRef, useCallback } from 'react';
 import { usePathname, useSearchParams } from 'next/navigation';
 
 // ---------------------------------------------------------------------------
-// How long the fullscreen overlay stays visible after navigation ends, so the
-// reveal feels intentional rather than a flash.
+// Top-of-viewport 2px progress bar shown during client-side navigations.
+// (Previously a full-screen overlay: it repainted the whole viewport and, with
+// pointer-events-auto, blocked input on every internal link click.)
+// MIN_VISIBLE_MS keeps the bar from flashing on fast navigations.
 // ---------------------------------------------------------------------------
 const MIN_VISIBLE_MS = 500;
 
@@ -13,9 +15,6 @@ const MIN_VISIBLE_MS = 500;
 // Styles — plain <style> tag (styled-jsx is not guaranteed in App Router)
 // ---------------------------------------------------------------------------
 const OVERLAY_STYLES = `
-  @keyframes route-loader-spin {
-    to { transform: rotate(360deg); }
-  }
   @keyframes route-loader-shimmer {
     0%   { transform: translateX(-100%) scaleX(0.6); opacity: 0.6; }
     50%  { transform: translateX(0%) scaleX(1);     opacity: 1; }
@@ -29,16 +28,12 @@ const OVERLAY_STYLES = `
     from { opacity: 1; }
     to   { opacity: 0; }
   }
-  .route-loader-spinner {
-    animation: route-loader-spin 0.8s linear infinite;
-  }
   .route-loader-bar {
     animation: route-loader-shimmer 1.4s ease-in-out infinite;
   }
   .route-loader-enter { animation: route-loader-fade-in 0.15s ease-out both; }
   .route-loader-exit  { animation: route-loader-fade-out 0.25s ease-out both; }
   @media (prefers-reduced-motion: reduce) {
-    .route-loader-spinner { animation-duration: 2s; }
     .route-loader-bar { animation: none; opacity: 1; }
     .route-loader-enter, .route-loader-exit { animation: none; }
   }
@@ -92,7 +87,12 @@ function LoadingGate() {
     hide();
   }, [pathname, searchParams, hide]);
 
-  // Intercept internal link clicks
+  // Navigation START detection. One delegated listener (closest('a') per
+  // click) — negligible cost. The App Router exposes no global "navigation
+  // started" signal to components: useLinkStatus() only works inside a <Link>,
+  // and usePathname()/useSearchParams() change only when navigation ENDS (used
+  // above to hide the bar). The framework-level alternative is
+  // onRouterTransitionStart in instrumentation-client.ts.
   useEffect(() => {
     const onClick = (event: MouseEvent) => {
       if (
@@ -146,41 +146,18 @@ function LoadingGate() {
   return (
     <>
       <div
-        className={`fixed inset-0 z-[9999] bg-[#0b0914] flex flex-col items-center justify-center pointer-events-auto ${
+        className={`fixed top-0 left-0 right-0 z-[9999] h-[2px] overflow-hidden pointer-events-none ${
           exiting ? 'route-loader-exit' : 'route-loader-enter'
         }`}
         role="status"
         aria-live="polite"
         aria-label="Loading page"
       >
-        {/* Ambient gold glow */}
         <div
-          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-[#ffd000]/10 blur-[140px] rounded-full pointer-events-none"
+          className="route-loader-bar h-full w-full bg-gradient-to-r from-[#0a2540] via-[#ffd000] to-[#0a2540] origin-left"
           aria-hidden="true"
         />
-
-        {/* Brand spinner */}
-        <div className="relative flex flex-col items-center justify-center gap-6">
-          <div className="relative w-16 h-16">
-            <div className="absolute inset-0 rounded-full border-4 border-[#ffd000]/20" />
-            <div className="absolute inset-0 rounded-full border-4 border-transparent border-t-[#ffd000] border-r-[#0a2540] route-loader-spinner" />
-          </div>
-
-          <div className="flex flex-col items-center gap-3">
-            <span className="text-[#ffd000] font-black text-xs uppercase tracking-[0.3em]">
-              Loading
-            </span>
-            <span className="sr-only">Please wait while the page loads</span>
-          </div>
-        </div>
-
-        {/* Bottom thin progress bar — brand accent */}
-        <div
-          className="absolute bottom-0 left-0 right-0 h-1 bg-[#0b0914]/60 overflow-hidden"
-          aria-hidden="true"
-        >
-          <div className="route-loader-bar h-full w-full bg-gradient-to-r from-[#0a2540] via-[#ffd000] to-[#0a2540] origin-left" />
-        </div>
+        <span className="sr-only">Please wait while the page loads</span>
       </div>
       <style dangerouslySetInnerHTML={{ __html: OVERLAY_STYLES }} />
     </>
