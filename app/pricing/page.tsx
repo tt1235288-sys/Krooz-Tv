@@ -43,6 +43,17 @@ export const metadata: Metadata = {
     description:
       'Pick a 3, 6 or 12 month IPTV Subscription plan. Instant activation, New York and Los Angeles edge servers, 4K streaming on every device.',
     type: 'website',
+    url: `${CONSTANTS.SITE_URL}/pricing`,
+    // Page-level openGraph REPLACES the layout's object (shallow merge), so
+    // url/images must be restated here or they are dropped.
+    images: [
+      {
+        url: `${CONSTANTS.SITE_URL}/img/og-image.webp`,
+        width: 1200,
+        height: 630,
+        alt: `${CONSTANTS.BRAND_NAME}`,
+      },
+    ],
   },
 };
 

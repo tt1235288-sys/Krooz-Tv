@@ -36,6 +36,16 @@ export const metadata: Metadata = {
     description: `Everything you need to know about Krooz TV, 4K streaming, Smart TV setup, and secure USD payments.`,
     url: `${SITE_URL}/faq`,
     type: 'website',
+    // Page-level openGraph REPLACES the layout's object (shallow merge), so
+    // url/images must be restated here or they are dropped.
+    images: [
+      {
+        url: `${CONSTANTS.SITE_URL}/img/og-image.webp`,
+        width: 1200,
+        height: 630,
+        alt: `${CONSTANTS.BRAND_NAME}`,
+      },
+    ],
   },
 };
 
