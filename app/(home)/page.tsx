@@ -1,9 +1,8 @@
-'use client';
-
+// Server Component: interactive pieces (sliders, pricing, FAQ, counters,
+// animations) are their own 'use client' components imported below.
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import Image from 'next/image';
-import { useState, useEffect } from 'react';
 import { CONSTANTS } from '@/lib/seo';
 import { ProductSchema, FAQSchema } from '../components/PageSchemas';
 import { blogPosts } from '@/lib/blog';
@@ -72,12 +71,6 @@ const FAQ = dynamic(() => import('../components/FAQ'), {
 });
 
 export default function Home() {
-  const [isMounted, setIsMounted] = useState(false);
-
-  useEffect(() => {
-    setIsMounted(true);
-  }, []);
-
   return (
     <div className="flex flex-col min-h-screen bg-[#0b0914] text-[#f4f4f6] overflow-hidden">
       <ProductSchema />
@@ -142,7 +135,7 @@ export default function Home() {
 
       {/* Partner Slider Section */}
       <div className="min-h-[128px] bg-[#0b0914]">
-        {isMounted ? <PartnerSlider /> : <div className="h-32 bg-transparent" />}
+        <PartnerSlider />
       </div>
 
       {/* 3 Step Setup Section */}
@@ -352,20 +345,12 @@ export default function Home() {
             </p>
           </div>
         </FadeIn>
-        {isMounted ? (
-          <MovieSlider />
-        ) : (
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-7xl mx-auto px-4">
-            {[...Array(4)].map((_, i) => (
-              <div key={i} className="aspect-[2/3] bg-[#0a2540] rounded-2xl" />
-            ))}
-          </div>
-        )}
+                  <MovieSlider />
       </section>
 
       {/* Pricing Section */}
       <div className="min-h-[600px] bg-[#0b0914]" id="pricing-section">
-        {isMounted ? <PricingSection /> : <div className="h-[600px] bg-transparent" />}
+        <PricingSection />
       </div>
 
       <section className="w-full max-w-4xl mx-auto px-4 my-8 flex justify-center items-center">
@@ -467,7 +452,7 @@ export default function Home() {
 
       {/* Global Server Map */}
       <div className="min-h-[400px] bg-[#0b0914]">
-        {isMounted ? <GlobalServerMap /> : <div className="h-[400px] bg-transparent" />}
+        <GlobalServerMap />
       </div>
 
       {/* Benefits Section */}
@@ -1139,7 +1124,7 @@ export default function Home() {
 
       {/* FAQ Section */}
       <div className="min-h-[400px] bg-[#0b0914]">
-        {isMounted ? <FAQ /> : <div className="h-[400px] bg-transparent" />}
+        <FAQ />
       </div>
 
       {/* Blog Section */}
