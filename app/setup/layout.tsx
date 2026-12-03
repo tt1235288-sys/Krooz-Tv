@@ -112,28 +112,6 @@ const SetupPageSchema = () => {
   const jsonLd = {
     '@context': 'https://schema.org',
     '@graph': [
-      // BRAND ENTITY
-      {
-        '@type': 'Organization',
-        '@id': `${SITE_URL}/#organization`,
-        name: BRAND,
-        alternateName: `${BRAND} Streaming`,
-        url: SITE_URL,
-        logo: `${SITE_URL}/img/iptv-logo.webp`,
-        email: CONSTANTS.CONTACT?.email || '',
-        telephone: CONSTANTS.CONTACT?.phone || '',
-        contactPoint: {
-          '@type': 'ContactPoint',
-          telephone: CONSTANTS.CONTACT?.phone || '',
-          email: CONSTANTS.CONTACT?.email || '',
-          contactType: 'customer service',
-          availableLanguage: ['English'],
-          areaServed: 'US',
-          contactOption: 'https://schema.org/TollFree',
-        },
-        sameAs: Object.values(CONSTANTS.SOCIALS ?? {}),
-      },
-
       // HOW TO SCHEMA
       {
         '@type': 'HowTo',

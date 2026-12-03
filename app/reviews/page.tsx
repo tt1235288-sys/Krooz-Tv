@@ -106,39 +106,9 @@ function buildReviewsSchema() {
   const orgId = `${SITE_URL}/#organization`;
   const websiteId = `${SITE_URL}/#website`;
 
-  const socials = Object.values(CONSTANTS.SOCIALS ?? {}).filter(Boolean);
-
   const jsonLd = {
     '@context': 'https://schema.org',
     '@graph': [
-      {
-        '@type': 'Organization',
-        '@id': orgId,
-        name: BRAND,
-        alternateName: `${BRAND} Streaming`,
-        url: SITE_URL,
-        logo: {
-          '@type': 'ImageObject',
-          '@id': `${SITE_URL}/#logo`,
-          url: `${SITE_URL}/img/iptv-logo.webp`,
-          contentUrl: `${SITE_URL}/img/iptv-logo.webp`,
-          width: 512,
-          height: 512,
-          caption: `${BRAND} Logo`,
-        },
-        email: CONSTANTS.CONTACT.email,
-        telephone: CONSTANTS.CONTACT.phone,
-        areaServed: ['US', 'CA', 'GB', 'AU', 'NZ'],
-        ...(socials.length > 0 ? { sameAs: socials } : {}),
-      },
-      {
-        '@type': 'WebSite',
-        '@id': websiteId,
-        url: SITE_URL,
-        name: BRAND,
-        inLanguage: 'en-US',
-        publisher: { '@id': orgId },
-      },
       {
         '@type': 'WebPage',
         '@id': `${PAGE_URL}/#webpage`,

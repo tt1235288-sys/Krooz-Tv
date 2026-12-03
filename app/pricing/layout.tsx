@@ -105,7 +105,7 @@ export const metadata: Metadata = {
 };
 
 // ---------------------------------------------------------------------------
-// JSON-LD SCHEMAS — Organization, Product, FAQ, BreadcrumbList
+// JSON-LD SCHEMAS — Product, FAQ, BreadcrumbList (Organization lives in app/layout.tsx)
 // ---------------------------------------------------------------------------
 const PricingPageSchema = () => {
   const currentDate = new Date().toISOString().split('T')[0];
@@ -149,27 +149,6 @@ const PricingPageSchema = () => {
   const jsonLd = {
     '@context': 'https://schema.org',
     '@graph': [
-      {
-        '@type': 'Organization',
-        '@id': `${SITE_URL}/#organization`,
-        name: BRAND,
-        alternateName: `${BRAND} Streaming`,
-        url: SITE_URL,
-        logo: `${SITE_URL}/img/iptv-logo.webp`,
-        email: CONSTANTS.CONTACT?.email || '',
-        telephone: CONSTANTS.CONTACT?.phone || '',
-        contactPoint: {
-          '@type': 'ContactPoint',
-          telephone: CONSTANTS.CONTACT?.phone || '',
-          email: CONSTANTS.CONTACT?.email || '',
-          contactType: 'customer service',
-          availableLanguage: ['English'],
-          areaServed: 'US',
-          contactOption: 'https://schema.org/TollFree',
-        },
-        sameAs: Object.values(CONSTANTS.SOCIALS ?? {}),
-      },
-
       // PRODUCT - Pricing Offers with Digital Delivery
       {
         '@type': 'Product',

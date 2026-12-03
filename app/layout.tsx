@@ -172,12 +172,9 @@ export const metadata: Metadata = {
 };
 
 // ---------------------------------------------------------------------------
-// SITE-WIDE SCHEMAS — XSS-hardened, undefined-safe
+// SITE-WIDE SCHEMAS — the ONLY Organization + WebSite nodes on the site.
+// Other routes reference them by @id (#organization / #website).
 // ---------------------------------------------------------------------------
-const SOCIAL_URLS = Object.values(CONSTANTS.SOCIALS ?? {}).filter(
-  (url): url is string => typeof url === 'string' && url.length > 0
-);
-
 function buildOrganizationSchema() {
   const schema = {
     '@context': 'https://schema.org',
@@ -189,15 +186,9 @@ function buildOrganizationSchema() {
     logo: `${SITE_URL}/img/iptv-logo.webp`,
     image: `${SITE_URL}/img/structer.webp`,
     description: `${BRAND} is a trusted US IPTV provider with 36,000+ live channels and 120,000+ movies and TV shows in 4K Ultra HD. Setup is guided on live chat, a free trial is available, and pricing is in USD.`,
-    contactPoint: {
-      '@type': 'ContactPoint',
-      telephone: CONSTANTS.CONTACT.phone,
-      email: CONSTANTS.CONTACT.email,
-      contactType: 'customer service',
-      availableLanguage: ['English'],
-      areaServed: 'US',
-    },
-    ...(SOCIAL_URLS.length > 0 ? { sameAs: SOCIAL_URLS } : {}),
+    // contactPoint / sameAs intentionally omitted: CONSTANTS.CONTACT phone
+    // (+1 555 fictional range), email (domain has no MX record) and SOCIALS
+    // are placeholders. Re-add only with verified values.
   };
   return JSON.stringify(schema).replace(/</g, '\\u003c');
 }

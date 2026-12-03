@@ -57,11 +57,13 @@ export const CONSTANTS = {
   ],
 
   // Business Contact Details
+  // NOTE: phone/email/socials below are placeholders shown in the UI. They are
+  // deliberately NOT emitted in JSON-LD. Do not add them to schema until real.
   CONTACT: {
     email: 'support@krooziptv.us', // ⚠️ Replace with your real support email
     phone: '+1 555 010 0199', // ⚠️ Replace with your real US number
     whatsapp: '+1 555 010 0199', // ⚠️ Replace with your real WhatsApp number
-    whatsappUrl: 'http://support-tv.online', // ⚠️ Replace with your real wa.me link
+    whatsappUrl: 'https://support-tv.online', // ⚠️ Replace with your real wa.me link
     supportHours: '24/7 US Customer Support via Email and Live Chat',
   },
 
@@ -243,19 +245,7 @@ export const generateOrganizationSchema = () => {
       '@type': 'PostalAddress',
       addressCountry: ADDRESS_COUNTRY,
     },
-    contactPoint: {
-      '@type': 'ContactPoint',
-      email: CONSTANTS.CONTACT.email,
-      telephone: CONSTANTS.CONTACT.phone,
-      contactType: 'customer support',
-      areaServed: ADDRESS_COUNTRY,
-      availableLanguage: ['English'],
-    },
-    sameAs: [
-      CONSTANTS.SOCIALS.twitter,
-      CONSTANTS.SOCIALS.instagram,
-      CONSTANTS.SOCIALS.facebook,
-    ],
+    // contactPoint / sameAs omitted — placeholder values (see CONTACT note).
   };
 };
 
@@ -310,8 +300,6 @@ export const generateLocalBusinessSchema = () => {
     description:
       'Krooz TV is a US IPTV subscription service offering 4K live TV, sports, and VOD streaming to households across New York, Los Angeles, Chicago, Houston, and Phoenix.',
     priceRange: '$$',
-    telephone: CONSTANTS.CONTACT.phone,
-    email: CONSTANTS.CONTACT.email,
     address: {
       '@type': 'PostalAddress',
       addressCountry: ADDRESS_COUNTRY,
