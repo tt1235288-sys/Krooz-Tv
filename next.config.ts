@@ -59,9 +59,8 @@ const nextConfig: NextConfig = {
     return rules;
   },
 
-  // Lint gates the build. `next build` lints app/ and lib/ (0 errors,
-  // 0 warnings). `pnpm lint` (eslint .) additionally reports the unused
-  // hooks/use-mobile.ts — see HOLD list.
+  // Lint gates the build. `next build` lints app/ and lib/; `pnpm lint`
+  // (eslint .) covers the whole repo. Both: 0 errors, 0 warnings.
   eslint: {
     ignoreDuringBuilds: false,
   },
