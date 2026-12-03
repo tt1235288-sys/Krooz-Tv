@@ -271,7 +271,9 @@ const BlogSchema = () => {
 // ---------------------------------------------------------------------------
 // BLOG CARD COMPONENT
 // ---------------------------------------------------------------------------
-function BlogCard({ post, priority = false }: { post: any; priority?: boolean }) {
+// `eager`: first row of page 1 loads immediately, but only the featured
+// image above it is the route's single priority (preloaded) image.
+function BlogCard({ post, eager = false }: { post: any; eager?: boolean }) {
   const categoryId = getPostCategory(post);
   const categoryLabel = getCategoryLabel(categoryId);
   const readTime = getReadTime(post);
@@ -288,8 +290,7 @@ function BlogCard({ post, priority = false }: { post: any; priority?: boolean })
           alt={post.title}
           width={800}
           height={500}
-          priority={priority}
-          loading={priority ? 'eager' : 'lazy'}
+          loading={eager ? 'eager' : 'lazy'}
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
           className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 ease-out"
         />
@@ -540,7 +541,7 @@ export default async function BlogListing({ searchParams }: PageProps) {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
             {currentPosts.map((post, i) => (
-              <BlogCard key={post.id} post={post} priority={currentPage === 1 && i < 3} />
+              <BlogCard key={post.id} post={post} eager={currentPage === 1 && i < 3} />
             ))}
           </div>
 
