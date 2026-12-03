@@ -95,9 +95,9 @@ export const metadata: Metadata = {
       'max-snippet': -1,
     },
   },
-  alternates: {
-    canonical: './',
-  },
+  // No canonical here: a root-level canonical is inherited by every route that
+  // forgets its own. Each indexable route sets an absolute self-canonical in
+  // its own layout/page metadata (or via generateSEOMetadata(..., path)).
   openGraph: {
     title: SEO_TITLE,
     description: SEO_DESCRIPTION,
