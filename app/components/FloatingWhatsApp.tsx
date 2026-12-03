@@ -103,14 +103,12 @@ export default function FloatingWhatsApp() {
 
   // Help bubble — shown once on load, hidden after 4s by a single timeout.
   // (Previously re-shown every 10s forever, re-rendering the widget on idle.)
+  // Opening the chat already hides it (FAB onClick) and the JSX gates on !open,
+  // so no synchronous setState in the effect body.
   useEffect(() => {
-    if (open) {
-      setShowBubble(false);
-      return;
-    }
     const timer = setTimeout(() => setShowBubble(false), 4000);
     return () => clearTimeout(timer);
-  }, [open]);
+  }, []);
 
   // Auto-scroll chat to bottom on new messages
   useEffect(() => {
