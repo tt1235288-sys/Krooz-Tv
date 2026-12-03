@@ -91,40 +91,10 @@ const PLAN_OFFERS = [
 
 
 export function ProductSchema() {
+  // A digital subscription: no physical shipping or returns, so Offer
+  // carries no shippingDetails / hasMerchantReturnPolicy (P4-1).
   const commonOfferDefaults = {
     validFrom: '2026-01-01',
-    hasMerchantReturnPolicy: {
-      '@type': 'MerchantReturnPolicy',
-      applicableCountry: 'US',
-      returnPolicyCategory: 'https://schema.org/MerchantReturnNotPermitted',
-    },
-    shippingDetails: {
-      '@type': 'OfferShippingDetails',
-      shippingRate: {
-        '@type': 'MonetaryAmount',
-        value: '0.00',
-        currency: 'USD',
-      },
-      shippingDestination: {
-        '@type': 'DefinedRegion',
-        addressCountry: 'US',
-      },
-      deliveryTime: {
-        '@type': 'ShippingDeliveryTime',
-        handlingTime: {
-          '@type': 'QuantitativeValue',
-          minValue: 0,
-          maxValue: 0,
-          unitCode: 'DAY',
-        },
-        transitTime: {
-          '@type': 'QuantitativeValue',
-          minValue: 0,
-          maxValue: 0,
-          unitCode: 'DAY',
-        },
-      },
-    },
   };
 
   const productSchema = {
@@ -156,7 +126,6 @@ export function ProductSchema() {
       bestRating: '5',
       worstRating: '1',
     },
-    // Same output as before: base offers + commonOfferDefaults.
     offers: PLAN_OFFERS.map((offer) => ({ ...offer, ...commonOfferDefaults })),
   };
 
