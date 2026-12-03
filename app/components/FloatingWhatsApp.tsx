@@ -97,33 +97,19 @@ export default function FloatingWhatsApp() {
   const [showBubble, setShowBubble] = useState(true);
   const [chatHistory, setChatHistory] = useState<ChatMessage[]>(buildInitialHistory);
 
-  const bubbleTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const nextCycleTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const chatEndRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const fabRef = useRef<HTMLButtonElement>(null);
 
-  // Auto help bubble — cycles while the chat is closed
+  // Help bubble — shown once on load, hidden after 4s by a single timeout.
+  // (Previously re-shown every 10s forever, re-rendering the widget on idle.)
   useEffect(() => {
     if (open) {
       setShowBubble(false);
       return;
     }
-
-    const showBubbleCycle = () => {
-      setShowBubble(true);
-      bubbleTimeoutRef.current = setTimeout(() => {
-        setShowBubble(false);
-        nextCycleTimeoutRef.current = setTimeout(showBubbleCycle, 6000);
-      }, 4000);
-    };
-
-    showBubbleCycle();
-
-    return () => {
-      if (bubbleTimeoutRef.current) clearTimeout(bubbleTimeoutRef.current);
-      if (nextCycleTimeoutRef.current) clearTimeout(nextCycleTimeoutRef.current);
-    };
+    const timer = setTimeout(() => setShowBubble(false), 4000);
+    return () => clearTimeout(timer);
   }, [open]);
 
   // Auto-scroll chat to bottom on new messages
