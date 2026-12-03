@@ -73,7 +73,7 @@ export default function GlobalServerMap() {
         {/* Map graphic */}
         <div className="relative mx-auto my-8 max-w-5xl">
           <Image
-            src="/img/global.png"
+            src="/img/global.webp"
             alt="Global IPTV server network coverage map"
             width={1400}
             height={787}

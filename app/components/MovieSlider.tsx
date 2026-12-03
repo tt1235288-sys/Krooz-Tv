@@ -208,8 +208,6 @@ const InfiniteSlider = ({
       >
         {infiniteItems.map((item, idx) => {
           const key = `${item.id}-${idx}`;
-          const isFirstHalf = idx < items.length;
-          const isPriority = isFirstHalf && idx < 6;
           const isDuplicate = idx >= items.length;
 
           return (
@@ -232,8 +230,7 @@ const InfiniteSlider = ({
                     width={208}
                     height={312}
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                    loading="eager"
-                    priority={isPriority}
+                    loading="lazy"
                     sizes="(max-width: 640px) 128px, (max-width: 768px) 160px, (max-width: 1024px) 192px, 208px"
                     onError={() =>
                       setFailedImages((prev) => ({ ...prev, [key]: true }))

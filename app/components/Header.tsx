@@ -130,12 +130,11 @@ export default function Header() {
               >
                 <div className="h-10 flex items-center group-hover:scale-105 transition-transform duration-200">
                   <Image
-                    src="/img/banner-logo.png"
+                    src="/img/banner-logo.webp"
                     alt={`${BRAND} - Best IPTV Subscription USA Logo`}
                     width={160}
                     height={40}
                     className="object-contain h-full w-auto"
-                    priority
                   />
                 </div>
               </Link>

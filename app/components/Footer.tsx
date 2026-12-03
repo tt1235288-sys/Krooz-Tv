@@ -86,7 +86,7 @@ export default function Footer() {
               >
                 <div className="w-auto h-12 flex items-center group-hover:scale-105 transition-transform duration-200">
                   <Image
-                    src="/img/banner-logo.png"
+                    src="/img/banner-logo.webp"
                     alt={`${BRAND} Logo`}
                     width={180}
                     height={48}
