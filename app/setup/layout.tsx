@@ -73,8 +73,8 @@ export const metadata: Metadata = {
     images: [
       {
         url: `${SITE_URL}/img/structer.webp`,
-        width: 1200,
-        height: 630,
+        width: 1254,
+        height: 1254,
         alt: `${BRAND} Setup Guide for Firestick, Smart TV and Mobile`,
       },
     ],

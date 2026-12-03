@@ -59,8 +59,8 @@ export const metadata: Metadata = {
     images: [
       {
         url: `${SITE_URL}/img/structer.webp`,
-        width: 1200,
-        height: 630,
+        width: 1254,
+        height: 1254,
         alt: `Krooz TV FAQ - Help Center and Answers`,
       },
     ],
