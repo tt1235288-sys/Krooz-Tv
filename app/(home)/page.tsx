@@ -390,9 +390,9 @@ export default function Home() {
       <section className="py-24 bg-[#0a2540] relative overflow-hidden border-y border-[#e5e7eb]/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <FadeIn className="text-center mb-12">
-            <h3 className="text-4xl md:text-5xl font-black text-[#f4f4f6] mb-4 uppercase tracking-tight">
+            <h2 className="text-4xl md:text-5xl font-black text-[#f4f4f6] mb-4 uppercase tracking-tight">
               {CONSTANTS.BRAND_NAME} PERFORMANCE METRICS
-            </h3>
+            </h2>
             <p className="text-[#ffd000] text-base font-bold mt-4 uppercase tracking-wider">
               Serving satisfied Krooz TV viewers across New York, Los Angeles, Chicago, Houston, and Phoenix.
             </p>
@@ -844,13 +844,13 @@ export default function Home() {
             <div className="rounded-3xl border border-[#ffd000]/30 overflow-hidden shadow-2xl">
               <div className="grid grid-cols-3 gap-0">
                 <div className="p-6 border-b border-r border-[#0b0914]/60 bg-[#0b0914]">
-                  <h3 className="text-lg font-black uppercase text-[#f4f4f6]">Feature Comparison</h3>
+                  <div className="text-lg font-black uppercase text-[#f4f4f6]">Feature Comparison</div>
                 </div>
                 <div className="p-6 border-b border-r border-[#0b0914]/60 bg-[#0b0914]">
-                  <h3 className="text-lg font-black uppercase text-[#ffd000]">Krooz TV</h3>
+                  <div className="text-lg font-black uppercase text-[#ffd000]">Krooz TV</div>
                 </div>
                 <div className="p-6 border-b border-[#0b0914]/60 bg-[#0b0914]">
-                  <h3 className="text-lg font-black uppercase text-[#e5e7eb]/70">Traditional Cable TV</h3>
+                  <div className="text-lg font-black uppercase text-[#e5e7eb]/70">Traditional Cable TV</div>
                 </div>
                 
                 {[
@@ -1141,15 +1141,17 @@ export default function Home() {
           
           <FadeInStagger className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 relative z-10">
             {blogPosts.slice(0, 3).map((post) => (
+              // Stretched link: only the title is the <a> (concise link text);
+              // its ::after covers the card (the nearest `relative` ancestor),
+              // so the whole card stays clickable exactly as before.
               <div key={post.id} className="group cursor-pointer h-full">
-                <Link href={`/blog/${post.slug}`} className="block h-full">
                   <div className="bg-[#f4f4f6] text-[#0b0914] rounded-3xl p-4 border-2 border-[#e5e7eb] shadow-md hover:border-[#0a2540] hover:shadow-[0_20px_40px_rgba(10,37,64,0.25)] hover:-translate-y-2 transition-all duration-300 flex flex-col justify-between h-full relative">
                     
                     <div>
                       <div className="relative aspect-[16/10] rounded-2xl overflow-hidden bg-[#0b0914]">
                         <Image 
                           src={post.image} 
-                          alt={`${post.title} Krooz TV subscription USA setup guide`} 
+                          alt={post.title}
                           width={800} 
                           height={450} 
                           loading="lazy" 
@@ -1173,7 +1175,12 @@ export default function Home() {
 
                       <div className="p-4 pt-6">
                         <h3 className="text-lg font-black text-[#0b0914] mb-2.5 group-hover:text-[#0a2540] transition-colors tracking-tight line-clamp-2 uppercase leading-snug">
-                          {post.title}
+                          <Link
+                            href={`/blog/${post.slug}`}
+                            className="after:absolute after:inset-0 after:rounded-3xl after:content-[''] focus:outline-none focus-visible:after:ring-2 focus-visible:after:ring-[#0a2540]"
+                          >
+                            {post.title}
+                          </Link>
                         </h3>
 
                         <p className="text-[#0b0914]/70 text-xs font-semibold line-clamp-3 leading-relaxed mb-4">
@@ -1193,7 +1200,6 @@ export default function Home() {
                     </div>
 
                   </div>
-                </Link>
               </div>
             ))}
           </FadeInStagger>

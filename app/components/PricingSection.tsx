@@ -448,9 +448,9 @@ export default function PricingSection() {
             <div>
               <div className="flex items-center gap-2 mb-1">
                 <ShieldCheck className="w-4 h-4 text-[#ffd000]" />
-                <h4 className="text-base font-black text-[#f4f4f6] uppercase tracking-tight">
+                <p className="text-base font-black text-[#f4f4f6] uppercase tracking-tight">
                   Free 24 Hour Krooz TV Trial 🇺🇸
-                </h4>
+                </p>
               </div>
               <p className="text-xs text-[#e5e7eb]/80 font-medium">
                 Test 4K streaming on your own device before you commit. Our team guides you through setup on live chat so you are sorted from the start.

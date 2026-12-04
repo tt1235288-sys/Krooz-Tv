@@ -266,7 +266,7 @@ export const generateOrganizationSchema = () => {
     url: SITE_URL,
     logo: `${SITE_URL}/img/iptv-logo.webp`,
     description:
-      'Krooz TV is a top-rated US IPTV provider delivering high-definition live television, local affiliate broadcasts, and premium sports streaming across America.',
+      'Krooz TV is a US IPTV provider delivering high-definition live television, local affiliate broadcasts, and premium sports streaming across America.',
     address: {
       '@type': 'PostalAddress',
       addressCountry: ADDRESS_COUNTRY,

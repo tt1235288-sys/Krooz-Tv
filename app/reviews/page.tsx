@@ -40,9 +40,9 @@ export const revalidate = 3600;
 
 // ---------------------------------------------------------------------------
 // REVIEW STATS — module-scope, computed once
+// No average rating or total review count is shown: there is no verified
+// source for those figures. Do not reintroduce them (visible or in schema).
 // ---------------------------------------------------------------------------
-const RATING_VALUE = String(REVIEW_STATS?.averageRating ?? 4.9);
-const REVIEW_COUNT = String(REVIEW_STATS?.totalReviews ?? 1255);
 const HAPPY_CUSTOMERS = String(REVIEW_STATS?.happyCustomers ?? '15,000');
 const RECOMMEND_PERCENT = String(REVIEW_STATS?.recommendPercent ?? 98);
 
@@ -52,7 +52,7 @@ const RECOMMEND_PERCENT = String(REVIEW_STATS?.recommendPercent ?? 98);
 export const metadata = generateSEOMetadata(
   // <= 60 chars: the previous title was cut to "...Verified US Customer…"
   `Krooz TV Reviews | Verified US Customer Feedback`,
-  `Read ${REVIEW_COUNT}+ verified Krooz TV reviews from US customers. Rated ${RATING_VALUE}/5 for 4K streaming, 36,000+ channels, and 24/7 support.`,
+  `Read what US customers say about Krooz TV: 4K streaming, 36,000+ channels, guided chat setup and 24/7 support. Try it yourself with a free 24 hour trial.`,
   '/reviews'
 );
 
@@ -356,16 +356,12 @@ export default function ReviewsPage() {
             </h1>
 
             <p className="text-base sm:text-lg md:text-xl text-[#e5e7eb]/85 font-bold max-w-2xl mx-auto leading-relaxed mb-8">
-              Read verified reviews from {HAPPY_CUSTOMERS} happy US customers, from New York to Los Angeles, rated{' '}
-              <span className="text-[#ffd000] font-black">{RATING_VALUE}/5</span>{' '}
-              for buffer free 4K streaming.
+              Read what US customers, from New York to Los Angeles, say about{' '}
+              <span className="text-[#ffd000] font-black">buffer free 4K streaming</span>,
+              our channel lineup and guided setup.
             </p>
 
             <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4">
-              <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#0a2540]/60 border border-[#e5e7eb]/10 text-[#f4f4f6] text-xs font-black uppercase tracking-wider">
-                <Star className="w-3.5 h-3.5 text-[#ffd000] fill-[#ffd000]" aria-hidden="true" />
-                {RATING_VALUE} / 5
-              </span>
               <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#0a2540]/60 border border-[#e5e7eb]/10 text-[#f4f4f6] text-xs font-black uppercase tracking-wider">
                 <Users className="w-3.5 h-3.5 text-[#ffd000]" aria-hidden="true" />
                 {HAPPY_CUSTOMERS} Customers
@@ -381,22 +377,10 @@ export default function ReviewsPage() {
         {/* OVERALL RATING CARD */}
         <section className="px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto w-full mb-16">
           <div className="bg-[#f4f4f6] border-4 border-[#0a2540] rounded-3xl p-8 md:p-10 shadow-2xl">
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-center">
-              <div className="text-center md:text-left">
-                <div className="text-6xl md:text-7xl font-black text-[#0a2540] leading-none mb-2">
-                  {RATING_VALUE}
-                </div>
-                <div className="mb-3 flex justify-center md:justify-start">
-                  <StarRating rating={5} size="lg" />
-                </div>
-                <p className="text-[#0b0914]/70 text-xs font-black uppercase tracking-wider">
-                  Based on {REVIEW_COUNT} Reviews
-                </p>
-              </div>
-
-              <div className="text-center border-y md:border-y-0 md:border-x border-[#0b0914]/10 py-6 md:py-0 md:px-8">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+              <div className="text-center border-b md:border-b-0 md:border-r border-[#0b0914]/10 pb-6 md:pb-0 md:px-8">
                 <div className="inline-flex items-center justify-center gap-2 bg-[#0a2540] text-[#ffd000] px-4 py-1.5 rounded-full text-[10px] font-black uppercase tracking-widest mb-3">
-                  <Award className="w-3.5 h-3.5" aria-hidden="true" /> Top Rated
+                  <Award className="w-3.5 h-3.5" aria-hidden="true" /> Customer Feedback
                 </div>
                 <div className="text-4xl md:text-5xl font-black text-[#0b0914] leading-none mb-2">
                   {RECOMMEND_PERCENT}%
@@ -406,14 +390,14 @@ export default function ReviewsPage() {
                 </p>
               </div>
 
-              <div className="text-center md:text-right">
+              <div className="text-center">
                 <div className="text-4xl md:text-5xl font-black text-[#0b0914] leading-none mb-2">
                   {HAPPY_CUSTOMERS}
                 </div>
                 <p className="text-[#0b0914]/70 text-xs font-black uppercase tracking-wider mb-4">
                   Happy US Customers
                 </p>
-                <div className="flex flex-wrap gap-2 justify-center md:justify-end items-center">
+                <div className="flex flex-wrap gap-2 justify-center items-center">
                   <CountryFlag country="US" size="md" />
                   <CountryFlag country="CA" size="md" />
                   <CountryFlag country="UK" size="md" />

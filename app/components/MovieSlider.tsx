@@ -278,9 +278,9 @@ export default function MovieSlider() {
             <span className="px-3 py-1 rounded-md bg-[#0a2540] text-[#ffd000] text-xs font-black uppercase tracking-wider">
               4K Cinema
             </span>
-            <h2 className="text-2xl sm:text-3xl font-black text-[#0b0914] uppercase tracking-tight">
+            <h3 className="text-2xl sm:text-3xl font-black text-[#0b0914] uppercase tracking-tight">
               Latest Blockbuster Releases
-            </h2>
+            </h3>
           </div>
           <p className="text-[#0b0914]/75 text-sm mt-2 font-semibold hidden md:block max-w-2xl">
             Part of our 120,000+ movies and TV shows library. Stream the newest cinema hits in crystal clear Ultra HD, ready to watch on any device you own.
@@ -303,9 +303,9 @@ export default function MovieSlider() {
             <span className="px-3 py-1 rounded-md bg-[#ffd000] text-[#0b0914] text-xs font-black uppercase tracking-wider">
               VOD Series
             </span>
-            <h2 className="text-2xl sm:text-3xl font-black text-[#f4f4f6] uppercase tracking-tight">
+            <h3 className="text-2xl sm:text-3xl font-black text-[#f4f4f6] uppercase tracking-tight">
               Trending TV Shows &amp; Series
-            </h2>
+            </h3>
           </div>
           <p className="text-[#e5e7eb]/90 text-sm mt-2 font-medium hidden md:block max-w-2xl">
             Binge complete boxsets from leading global networks. Fresh titles land every day across our US IPTV service.
@@ -328,9 +328,9 @@ export default function MovieSlider() {
             <span className="px-3 py-1 rounded-md bg-[#0a2540] text-[#ffd000] text-xs font-black uppercase tracking-wider">
               Live Sports
             </span>
-            <h2 className="text-2xl sm:text-3xl font-black text-[#0b0914] uppercase tracking-tight">
+            <h3 className="text-2xl sm:text-3xl font-black text-[#0b0914] uppercase tracking-tight">
               Live Sports &amp; PPV Events 🇺🇸
-            </h2>
+            </h3>
           </div>
           <p className="text-[#0b0914]/75 text-sm mt-2 font-semibold hidden md:block max-w-2xl">
             Catch every match live, including NFL Sunday, NBA, MLB, NHL, college football, ESPN, Formula 1, and PPV fight nights.

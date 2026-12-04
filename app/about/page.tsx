@@ -7,7 +7,6 @@ import {
   Server,
   Zap,
   ShieldCheck,
-  Trophy,
   Headphones,
   Sparkles,
   Heart,
@@ -114,7 +113,7 @@ export default function AboutPage() {
             { icon: Users, value: '15,000+', label: 'Happy Customers' },
             { icon: Globe, value: '100+', label: 'Countries Available' },
             { icon: Server, value: '99.9%', label: 'Server Uptime' },
-            { icon: Trophy, value: '4.9/5', label: 'Average Rating' },
+            { icon: Zap, value: '24H', label: 'Free Trial' },
           ].map((stat, idx) => {
             const Icon = stat.icon;
             return (

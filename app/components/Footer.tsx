@@ -10,8 +10,8 @@ import TrimmedImage from './TrimmedImage';
 import type { ReactElement } from 'react';
 import { CONSTANTS } from '@/lib/seo';
 import { channelsData } from '@/lib/channels-data';
-import { Facebook, Instagram, Twitter, type LucideIcon } from 'lucide-react';
 import { FlagUS, FlagCA, FlagUK, FlagAU } from '../components/Flags';
+import FooterShare from './FooterShare';
 
 const BRAND = CONSTANTS.BRAND_NAME;
 const CURRENT_YEAR = new Date().getFullYear();
@@ -47,16 +47,6 @@ const SERVING_FLAGS: readonly {
   { name: 'Canada', code: 'CA', Flag: FlagCA },
   { name: 'United Kingdom', code: 'UK', Flag: FlagUK },
   { name: 'Australia', code: 'AU', Flag: FlagAU },
-];
-
-const SOCIAL_LINKS: readonly {
-  name: string;
-  href: string | undefined;
-  Icon: LucideIcon;
-}[] = [
-  { name: 'Twitter', href: CONSTANTS.SOCIALS?.twitter, Icon: Twitter },
-  { name: 'Instagram', href: CONSTANTS.SOCIALS?.instagram, Icon: Instagram },
-  { name: 'Facebook', href: CONSTANTS.SOCIALS?.facebook, Icon: Facebook },
 ];
 
 const PAYMENT_METHODS = CONSTANTS.PAYMENT_METHODS ?? [];
@@ -99,7 +89,9 @@ export default function Footer() {
 
               <p className="text-sm md:text-base font-bold text-[#e5e7eb]/90 max-w-sm leading-relaxed mb-5">
                 Experience the future of American television with{' '}
-                <strong className="text-[#ffd000]">{BRAND}</strong>. Delivering
+                {/* Decorative brand color, not emphasis: <span>, not <strong>
+                    (this footer renders on every page). */}
+                <span className="font-bold text-[#ffd000]">{BRAND}</span>. Delivering
                 premium 4K IPTV streams across New York, Los Angeles, Chicago,
                 Houston, and beyond.
               </p>
@@ -126,26 +118,8 @@ export default function Footer() {
               </div>
             </div>
 
-            {/* Social icons */}
-            <div className="flex items-center gap-3">
-              {SOCIAL_LINKS.map(({ name, href, Icon }) =>
-                href ? (
-                  <a
-                    key={name}
-                    href={href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`Follow ${BRAND} on ${name}`}
-                    className="group w-10 h-10 rounded-full bg-[#f4f4f6]/[0.05] border border-[#e5e7eb]/15 flex items-center justify-center hover:bg-[#ffd000] hover:border-[#ffd000] transition-all duration-300 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ffd000]/60"
-                  >
-                    <Icon
-                      className="w-4 h-4 text-[#e5e7eb]/80 group-hover:text-[#0b0914] transition-colors"
-                      aria-hidden="true"
-                    />
-                  </a>
-                ) : null
-              )}
-            </div>
+            {/* Share buttons (share the homepage; no social accounts exist yet) */}
+            <FooterShare />
           </div>
 
           {/* Navigation */}

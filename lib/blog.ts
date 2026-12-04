@@ -1310,7 +1310,7 @@ export const blogPosts: BlogPost[] = [
         <strong>Why this matters for you:</strong> If your provider uses proper M3U8 delivery, you get smoother playback on peak-hour sports, automatic quality shifts, and channel names that display correctly in every language. If they use old M3U, you get none of that.
       </div>
 
-      <img src="/img/blog/article-01/image-1.webp" alt="IPTV playlist loaded inside a modern player displaying channel groups on a Smart TV" class="article-image" />
+      <img src="/img/blog/article-01/image-01.webp" alt="IPTV playlist loaded inside a modern player displaying channel groups on a Smart TV" class="article-image" />
 
       <h2>M3U vs M3U8: What Actually Changes</h2>
 
@@ -1375,7 +1375,7 @@ export const blogPosts: BlogPost[] = [
         Genuine 4K requires the playlist to carry a <span class="highlight">25 to 30 Mbps variant</span> and the servers behind it to actually deliver that bitrate during peak hours. That is a server side problem, not a playlist problem, but you feel it as a viewer the moment you try to watch a live playoff game.
       </p>
 
-      <img src="/img/blog/article-01/image-2.webp" alt="Structure of an M3U8 playlist file showing bitrate variants and stream entries" class="article-image" />
+      <img src="/img/blog/article-01/image-02.webp" alt="Structure of an M3U8 playlist file showing bitrate variants and stream entries" class="article-image" />
 
       <h2>Xtream Codes vs Raw M3U8 Links</h2>
 
@@ -1513,7 +1513,7 @@ export const blogPosts: BlogPost[] = [
         If you want to see how the full setup process works before you commit, our <a href="/setup" class="internal-link">Krooz TV setup guide</a> walks through every step on Firestick, Smart TV, Apple TV, and mobile. And if you want to know what real American viewers say after they have been subscribed for a while, our <a href="/reviews" class="internal-link">verified US customer reviews</a> page has honest feedback, including some critical comments worth reading before you decide.
       </p>
 
-      <img src="/img/blog/article-01/image-3.webp" alt="IPTV playlist streaming in 4K on a large screen in an American living room" class="article-image" />
+      <img src="/img/blog/article-01/image-03.webp" alt="IPTV playlist streaming in 4K on a large screen in an American living room" class="article-image" />
 
       <div class="faq-section-header">
         <h2>Frequently Asked Questions</h2>
@@ -1629,7 +1629,7 @@ export const blogPosts: BlogPost[] = [
         <strong>Key point:</strong> IPTV Smarters Pro is the app, not the subscription. You can install it for free on any device. The subscription that actually delivers channels comes from a provider like Krooz TV, and it is what makes the app useful.
       </div>
 
-      <img src="/img/blog/article-02/image-1.webp" alt="IPTV Smarters Pro subscription login screen showing Xtream Codes API option" class="article-image" />
+      <img src="/img/blog/article-02/image-01.webp" alt="IPTV Smarters Pro subscription login screen showing Xtream Codes API option" class="article-image" />
 
       <h2>How to Set Up IPTV Smarters Pro on Any Device</h2>
 
@@ -1717,7 +1717,7 @@ export const blogPosts: BlogPost[] = [
         We also cover the full American sports lineup including NFL Sunday, NBA, MLB, NHL, college football, ESPN, HBO, Showtime, and every major pay per view event. Our on demand library carries 120,000 titles, and our live channel count sits at 36,000. All of it works in IPTV Smarters Pro without any special configuration.
       </p>
 
-      <img src="/img/blog/article-02/image-2.webp" alt="IPTV Smarters Pro EPG guide showing full week of programming" class="article-image" />
+      <img src="/img/blog/article-02/image-02.webp" alt="IPTV Smarters Pro EPG guide showing full week of programming" class="article-image" />
 
       <h2>Fixing the Most Common IPTV Smarters Pro Problems</h2>
 
@@ -1825,7 +1825,7 @@ export const blogPosts: BlogPost[] = [
         If you want to see how the full setup process works before you commit, our <a href="/setup" class="internal-link">Krooz TV setup guide</a> walks through every step on Firestick, Smart TV, Apple TV, and mobile. And if you want to know what real American viewers say after they have been subscribed for a while, our <a href="/reviews" class="internal-link">verified US customer reviews</a> page has honest feedback, including some critical comments worth reading before you decide.
       </p>
 
-      <img src="/img/blog/article-02/image-3.webp" alt="IPTV Smarters Pro subscription streaming live sports in 4K on a large TV" class="article-image" />
+      <img src="/img/blog/article-02/image-03.webp" alt="IPTV Smarters Pro subscription streaming live sports in 4K on a large TV" class="article-image" />
 
       <div class="faq-section-header">
         <h2>Frequently Asked Questions</h2>
@@ -1941,7 +1941,7 @@ export const blogPosts: BlogPost[] = [
         <strong>Key point:</strong> TiviMate is the app, not the subscription. You install it for free on Android TV, Google TV, or Fire TV. The channels come from Krooz TV, and the app just displays them.
       </div>
 
-      <img src="/img/blog/article-03/image-1.webp" alt="TiviMate IPTV player login screen showing Xtream Codes entry fields" class="article-image" />
+      <img src="/img/blog/article-03/image-01.webp" alt="TiviMate IPTV player login screen showing Xtream Codes entry fields" class="article-image" />
 
       <h2>How to Set Up TiviMate on Any Device</h2>
 
@@ -2022,7 +2022,7 @@ export const blogPosts: BlogPost[] = [
         We also cover the full American sports lineup including NFL Sunday, NBA, MLB, NHL, college football, ESPN, HBO, Showtime, and every major pay per view event. Our on demand library carries 120,000 titles, and our live channel count sits at 36,000. All of it works inside TiviMate without any special configuration.
       </p>
 
-      <img src="/img/blog/article-03/image-2.webp" alt="TiviMate IPTV player EPG guide showing full week of programming layout" class="article-image" />
+      <img src="/img/blog/article-03/image-02.webp" alt="TiviMate IPTV player EPG guide showing full week of programming layout" class="article-image" />
 
       <h2>Fixing the Most Common TiviMate Problems</h2>
 
@@ -2130,7 +2130,7 @@ export const blogPosts: BlogPost[] = [
         If you want to see how the full setup process works before you commit, our <a href="/setup" class="internal-link">Krooz TV setup guide</a> walks through every step on Firestick, Smart TV, Apple TV, and mobile. And if you want to know what real American viewers say after they have been subscribed for a while, our <a href="/reviews" class="internal-link">verified US customer reviews</a> page has honest feedback, including some critical comments worth reading before you decide.
       </p>
 
-      <img src="/img/blog/article-03/image-3.webp" alt="TiviMate IPTV player streaming live sports in 4K on a large TV" class="article-image" />
+      <img src="/img/blog/article-03/image-03.webp" alt="TiviMate IPTV player streaming live sports in 4K on a large TV" class="article-image" />
 
       <div class="faq-section-header">
         <h2>Frequently Asked Questions</h2>
@@ -2228,7 +2228,7 @@ export const blogPosts: BlogPost[] = [
         <strong>Quick checklist:</strong> Firestick, working Wi Fi, Krooz TV subscription with Xtream Codes credentials, and the Fire TV remote. That is it. Nothing else is required.
       </div>
 
-      <img src="/img/blog/article-04/image-1.webp" alt="Firestick home screen with Downloader app installed and ready for TiviMate" class="article-image" />
+      <img src="/img/blog/article-04/image-01.webp" alt="Firestick home screen with Downloader app installed and ready for TiviMate" class="article-image" />
 
       <h2>Enable Unknown Sources on Your Firestick</h2>
 
@@ -2284,7 +2284,7 @@ export const blogPosts: BlogPost[] = [
         <li>If the Firestick says the app cannot be installed, uninstall the existing TiviMate APK first if one exists, then reinstall clean.</li>
       </ul>
 
-      <img src="/img/blog/article-04/image-2.webp" alt="Downloader app on Firestick downloading the TiviMate APK file" class="article-image" />
+      <img src="/img/blog/article-04/image-02.webp" alt="Downloader app on Firestick downloading the TiviMate APK file" class="article-image" />
 
       <h2>Log In With Xtream Codes</h2>
 
@@ -2450,7 +2450,7 @@ export const blogPosts: BlogPost[] = [
         If you want to see how the full setup process works before you commit, our <a href="/setup" class="internal-link">Krooz TV setup guide</a> walks through every step on Firestick, Smart TV, Apple TV, and mobile. And if you want to know what real American viewers say after they have been subscribed for a while, our <a href="/reviews" class="internal-link">verified US customer reviews</a> page has honest feedback, including some critical comments worth reading before you decide.
       </p>
 
-      <img src="/img/blog/article-04/image-3.webp" alt="TiviMate on Firestick streaming 4K channels on a large TV screen" class="article-image" />
+      <img src="/img/blog/article-04/image-03.webp" alt="TiviMate on Firestick streaming 4K channels on a large TV screen" class="article-image" />
 
       <div class="faq-section-header">
         <h2>Frequently Asked Questions</h2>

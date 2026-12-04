@@ -17,9 +17,8 @@ export interface Review {
 // ---------------------------------------------------------------------------
 // SITE-WIDE REVIEW STATS
 // ---------------------------------------------------------------------------
+// averageRating / totalReviews removed: no verified source for those figures.
 export const REVIEW_STATS = {
-  averageRating: 4.9,
-  totalReviews: 1255,
   recommendPercent: 98,
   happyCustomers: '15,000+',
   countries: [
@@ -317,7 +316,7 @@ export const reviews: Review[] = [
 export const REVIEW_FAQS = [
   {
     q: 'Is Krooz TV SUBSCRIPTION legit and trustworthy?',
-    a: 'Yes. Krooz TV SUBSCRIPTION serves over 15,000 active customers across the United States and beyond with a 4.9 out of 5 average rating. We offer a free 24 hour trial, 24/7 chat support, and secure USD ($) payments via Credit Card, PayPal, and Crypto.',
+    a: 'Yes. Krooz TV SUBSCRIPTION serves over 15,000 active customers across the United States and beyond. We offer a free 24 hour trial, 24/7 chat support, and secure USD ($) payments via Credit Card, PayPal, and Crypto.',
   },
   {
     q: 'How many customers does Krooz TV SUBSCRIPTION have?',
@@ -325,7 +324,7 @@ export const REVIEW_FAQS = [
   },
   {
     q: 'What do customers say about Krooz TV SUBSCRIPTION?',
-    a: 'Customers consistently praise the buffer free 4K streaming, extensive US network coverage (ESPN, Fox Sports, NBC, CBS, ABC, FOX), fast chat support, and the included IBO Player Pro activation service. Our average rating across verified reviews is 4.9 out of 5.',
+    a: 'Customers consistently praise the buffer free 4K streaming, extensive US network coverage (ESPN, Fox Sports, NBC, CBS, ABC, FOX), fast chat support, and the included IBO Player Pro activation service.',
   },
   {
     q: 'Can I trust the reviews on this page?',
