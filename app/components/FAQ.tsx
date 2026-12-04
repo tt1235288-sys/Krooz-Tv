@@ -112,7 +112,7 @@ export default function FAQ() {
                   <button
                     type="button"
                     onClick={() => setOpenIndex(isOpen ? null : i)}
-                    className="w-full text-left p-5 sm:p-6 flex justify-between items-center gap-4 transition-all duration-300 rounded-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ffd000]/60 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0b0914]"
+                    className="kz-faq-1"
                     aria-expanded={isOpen}
                     aria-controls={answerId}
                     id={headingId}
@@ -163,7 +163,7 @@ export default function FAQ() {
                   }`}
                 >
                   <div className="overflow-hidden">
-                    <p className="text-[#e5e7eb]/90 font-normal leading-relaxed pl-16 sm:pl-20 pr-6 sm:pr-8 text-sm sm:text-base border-t border-[#e5e7eb]/10 pt-4 mt-1">
+                    <p className="kz-faq-2">
                       {faq.a}
                     </p>
                   </div>

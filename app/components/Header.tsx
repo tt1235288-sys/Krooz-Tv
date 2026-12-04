@@ -20,7 +20,8 @@ const NAV_LINKS: readonly { name: string; href: string }[] = [
 ];
 
 function isActive(pathname: string, href: string): boolean {
-  if (href === '/') return pathname === href;
+  // The homepage is served at /krooz-tv ("/" redirects there, see next.config.ts).
+  if (href === '/') return pathname === '/' || pathname === '/krooz-tv';
   return pathname.startsWith(href);
 }
 
@@ -29,6 +30,10 @@ function isActive(pathname: string, href: string): boolean {
 // ---------------------------------------------------------------------------
 export default function Header() {
   const [isOpen, setIsOpen] = useState(false);
+  // The drawer's links are created on the first open and then kept, so the
+  // server HTML does not repeat every desktop-nav anchor (crawlers counted
+  // "Home", "Pricing", ... twice). The desktop nav still links every page.
+  const [drawerUsed, setDrawerUsed] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
   const menuButtonRef = useRef<HTMLButtonElement>(null);
@@ -192,7 +197,10 @@ export default function Header() {
               <button
                 ref={menuButtonRef}
                 type="button"
-                onClick={() => setIsOpen((prev) => !prev)}
+                onClick={() => {
+                  setDrawerUsed(true);
+                  setIsOpen((prev) => !prev);
+                }}
                 className="text-[#f4f4f6] p-2.5 rounded-xl bg-[#f4f4f6]/5 border border-[#e5e7eb]/15 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ffd000]/60 z-50 relative active:scale-95 transition-transform"
                 aria-label={isOpen ? 'Close navigation menu' : 'Open navigation menu'}
                 aria-expanded={isOpen}
@@ -220,6 +228,7 @@ export default function Header() {
         aria-modal="true"
         aria-label="Mobile Navigation Menu"
       >
+        {drawerUsed && (
         <div className="w-full max-w-sm px-6 flex flex-col items-center gap-3">
           {NAV_LINKS.map((link) => {
             const active = isActive(pathname, link.href);
@@ -250,6 +259,7 @@ export default function Header() {
             </Link>
           </div>
         </div>
+        )}
       </div>
     </>
   );

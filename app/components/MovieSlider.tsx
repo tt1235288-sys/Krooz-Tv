@@ -2,6 +2,7 @@
 
 import TrimmedImage from './TrimmedImage';
 import { useState, useMemo } from 'react';
+import { useHydrated } from './useHydrated';
 
 // ---------------------------------------------------------------------------
 // IMAGE COUNTS
@@ -196,7 +197,15 @@ const InfiniteSlider = ({
   cardBorderColor?: string;
 }) => {
   const [failedImages, setFailedImages] = useState<{ [key: string]: boolean }>({});
-  const infiniteItems = useMemo(() => [...items, ...items], [items]);
+  // The second (aria-hidden) copy only exists for the seamless loop. It is
+  // added after hydration, and the loop starts then too, so the server HTML
+  // carries each poster once. Static until hydration, then identical motion:
+  // the right-moving row starts at -50%, which shows the same posters as 0.
+  const hydrated = useHydrated();
+  const infiniteItems = useMemo(
+    () => (hydrated ? [...items, ...items] : items),
+    [items, hydrated]
+  );
   const duration = (items.length * speed) / 10;
 
   return (
@@ -214,7 +223,9 @@ const InfiniteSlider = ({
       <div
         className="flex w-max gap-4 md:gap-6 px-4"
         style={{
-          animation: `movie-marquee-${direction} ${duration}s linear infinite`,
+          animation: hydrated
+            ? `movie-marquee-${direction} ${duration}s linear infinite`
+            : undefined,
           willChange: 'transform',
         }}
       >
@@ -229,10 +240,10 @@ const InfiniteSlider = ({
               tabIndex={isDuplicate ? -1 : 0}
               aria-hidden={isDuplicate ? true : undefined}
               aria-label={isDuplicate ? undefined : item.title}
-              className="flex-shrink-0 w-32 sm:w-40 md:w-48 lg:w-52 block cursor-pointer group text-left bg-transparent border-none p-0 transition-transform duration-300 hover:-translate-y-2"
+              className="kz-slider-1 group"
             >
               <div
-                className="relative aspect-[2/3] rounded-xl overflow-hidden bg-[#0b0914] border shadow-lg group-hover:shadow-2xl transition-all duration-300"
+                className="kz-slider-2"
                 style={{ borderColor: cardBorderColor }}
               >
                 {!failedImages[key] ? (
@@ -241,7 +252,7 @@ const InfiniteSlider = ({
                     alt={item.alt}
                     width={208}
                     height={312}
-                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    className="kz-slider-3"
                     loading="lazy"
                     sizes="(max-width: 640px) 128px, (max-width: 768px) 160px, (max-width: 1024px) 192px, 208px"
                     onError={() =>

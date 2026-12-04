@@ -8,6 +8,7 @@
 
 import TrimmedImage from './TrimmedImage';
 import { useEffect } from 'react';
+import { useHydrated } from './useHydrated';
 
 // ---------------------------------------------------------------------------
 // Static data — hoisted to module scope
@@ -102,7 +103,10 @@ function MarqueeRow({
     ? 'grayscale hover:grayscale-0 opacity-80 hover:opacity-100'
     : 'opacity-90 hover:opacity-100 hover:scale-105';
 
-  const looped = [...items, ...items];
+  // Loop copy added after hydration only (the keyframes are injected then
+  // too, so the row is static until both exist): each logo is sent once.
+  const hydrated = useHydrated();
+  const looped = hydrated ? [...items, ...items] : items;
 
   // Inline animation — cannot fail on a missing CSS class
   const trackStyle: React.CSSProperties = {
@@ -143,7 +147,7 @@ function MarqueeRow({
               aria-hidden={isDuplicate ? true : undefined}
               className={`flex items-center justify-center min-w-[120px] md:min-w-[150px] transition-all duration-300 shrink-0 ${logoFx}`}
             >
-              <div className="relative w-20 h-20 md:w-28 md:h-28 flex items-center justify-center">
+              <div className="kz-partner-1">
                 <TrimmedImage
                   src={item.imagePath}
                   alt={item.alt}

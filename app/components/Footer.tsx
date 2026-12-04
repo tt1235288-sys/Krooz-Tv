@@ -20,7 +20,7 @@ const CURRENT_YEAR = new Date().getFullYear();
 // STATIC DATA — module scope, no per-render allocation
 // ---------------------------------------------------------------------------
 const NAV_LINKS: readonly { name: string; href: string }[] = [
-  { name: 'Home', href: '/' },
+  { name: 'Homepage', href: '/' }, // not "Home": the header nav already uses that text
   { name: 'Pricing & Plans', href: '/pricing' },
   { name: 'Setup Guide', href: '/setup' },
   { name: 'Reviews & Feedback', href: '/reviews' },
@@ -108,7 +108,7 @@ export default function Footer() {
                       className="flex items-center gap-1 group cursor-default"
                     >
                       <Flag />
-                      <span className="text-[10px] font-black uppercase text-[#f4f4f6] group-hover:text-[#ffd000] transition-colors">
+                      <span className="kz-footer-4">
                         <span className="sr-only">{name}</span>
                         <span aria-hidden="true">{code}</span>
                       </span>
@@ -127,18 +127,18 @@ export default function Footer() {
             aria-labelledby="footer-nav-heading"
             className="lg:col-span-2"
           >
-            <h2
+            <p
               id="footer-nav-heading"
-              className="text-[#f4f4f6] font-black mb-5 tracking-widest uppercase text-sm border-b-2 border-[#ffd000] pb-1 inline-block"
+              className="kz-footer-5"
             >
               Navigation
-            </h2>
+            </p>
             <ul className="space-y-3 text-sm font-bold">
               {NAV_LINKS.map((link) => (
                 <li key={link.name}>
                   <Link
                     href={link.href}
-                    className="text-[#e5e7eb]/80 hover:text-[#ffd000] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ffd000]/60 rounded"
+                    className="kz-footer-1"
                   >
                     {link.name}
                   </Link>
@@ -152,18 +152,18 @@ export default function Footer() {
             aria-labelledby="footer-channels-heading"
             className="lg:col-span-3"
           >
-            <h2
+            <p
               id="footer-channels-heading"
-              className="text-[#f4f4f6] font-black mb-5 tracking-widest uppercase text-sm border-b-2 border-[#ffd000] pb-1 inline-block"
+              className="kz-footer-5"
             >
               Channel Packages
-            </h2>
+            </p>
             <ul className="space-y-3 text-sm font-bold">
               {channelsData.map((category) => (
                 <li key={category.slug}>
                   <Link
                     href={`/channels/${category.slug}`}
-                    className="text-[#e5e7eb]/80 hover:text-[#ffd000] transition-colors block focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ffd000]/60 rounded"
+                    className="kz-footer-2"
                   >
                     {category.name.replace(/\s*\([^)]*\)/g, '')}
                   </Link>
@@ -177,18 +177,18 @@ export default function Footer() {
             aria-labelledby="footer-legal-heading"
             className="lg:col-span-2"
           >
-            <h2
+            <p
               id="footer-legal-heading"
-              className="text-[#f4f4f6] font-black mb-5 tracking-widest uppercase text-sm border-b-2 border-[#ffd000] pb-1 inline-block"
+              className="kz-footer-5"
             >
               Legal
-            </h2>
+            </p>
             <ul className="space-y-3 text-sm font-bold">
               {LEGAL_LINKS.map((link) => (
                 <li key={link.name}>
                   <Link
                     href={link.href}
-                    className="text-[#e5e7eb]/80 hover:text-[#ffd000] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ffd000]/60 rounded"
+                    className="kz-footer-1"
                   >
                     {link.name}
                   </Link>
@@ -210,7 +210,7 @@ export default function Footer() {
             {PAYMENT_METHODS.map((item) => (
               <div
                 key={item.name}
-                className="relative h-10 w-16 shrink-0 rounded-lg border border-[#ffd000]/50 bg-[#0b0914] backdrop-blur-sm p-1 shadow-sm hover:scale-105 hover:bg-[#ffd000]/30 hover:border-[#ffd000] transition-all duration-200"
+                className="kz-footer-3"
                 title={item.name}
               >
                 <TrimmedImage

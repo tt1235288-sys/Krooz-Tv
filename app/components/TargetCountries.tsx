@@ -32,9 +32,9 @@ export default function CountryFlagsBar() {
               {countries.map((c) => (
                 <div
                   key={c.code}
-                  className="flex items-center justify-center gap-2.5 group cursor-default transition-transform duration-300 hover:scale-105 w-full"
+                  className="kz-geo-3 group"
                 >
-                  <div className="relative w-7 h-7 sm:w-8 sm:h-8 md:w-9 md:h-9 rounded-full overflow-hidden shrink-0 shadow-md ring-2 ring-[#e5e7eb] group-hover:ring-[#0a2540] transition-all duration-300">
+                  <div className="kz-geo-1">
                     <TrimmedImage
                       src={c.flagSrc}
                       alt={`${c.name} flag`}
@@ -44,7 +44,7 @@ export default function CountryFlagsBar() {
                       sizes="(max-width: 640px) 28px, (max-width: 768px) 32px, 36px"
                     />
                   </div>
-                  <span className="text-xs sm:text-sm font-bold text-[#0b0914]/85 group-hover:text-[#0a2540] transition-colors whitespace-nowrap flex items-center gap-1">
+                  <span className="kz-geo-2">
                     {c.name}
                   </span>
                 </div>

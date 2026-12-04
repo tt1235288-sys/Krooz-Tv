@@ -135,13 +135,7 @@ export const metadata: Metadata = {
       { url: '/img/favicons/apple-touch-icon-152x152.png', sizes: '152x152', type: 'image/png' },
       { url: '/img/favicons/apple-touch-icon-180x180.png', sizes: '180x180', type: 'image/png' },
     ],
-    other: [
-      {
-        rel: 'mask-icon',
-        url: '/img/favicons/safari-pinned-tab.svg',
-        color: '#0b0914',
-      },
-    ],
+    // No mask-icon: safari-pinned-tab.svg was removed with the favicon update.
   },
   manifest: '/img/favicons/site.webmanifest',
   appleWebApp: {

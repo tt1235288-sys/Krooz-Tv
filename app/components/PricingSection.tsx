@@ -83,7 +83,7 @@ function PaymentShell({
   const { bg, border } = SHELL_STYLES[variant];
   return (
     <div
-      className="flex items-center justify-center h-8 w-12 rounded-md overflow-hidden shrink-0 transition-transform duration-300 hover:scale-110"
+      className="kz-price-1"
       style={{ backgroundColor: bg, border: `1px solid ${border}` }}
     >
       {children}
@@ -274,7 +274,7 @@ export default function PricingSection() {
 
           <div className="relative z-10 flex flex-col h-full">
             <div className="flex items-center justify-between mb-4">
-              <h3 className="text-xs font-black text-[#0a2540] uppercase tracking-[0.2em]">Starter Pass</h3>
+              <p className="text-xs font-black text-[#0a2540] uppercase tracking-[0.2em]">Starter Pass</p>
               <MonitorPlay className="w-5 h-5 text-[#0a2540] transition-transform duration-500 group-hover:rotate-12 group-hover:scale-110" />
             </div>
             <div className="text-3xl font-black text-[#0b0914] mb-2 tracking-tighter uppercase">3 Months</div>
@@ -330,9 +330,9 @@ export default function PricingSection() {
 
           <div className="relative z-10 flex flex-col h-full pt-2">
             <div className="flex items-center justify-between mb-4">
-              <h3 className="text-xs font-black text-[#ffd000] uppercase tracking-[0.2em] flex items-center gap-1.5">
+              <p className="text-xs font-black text-[#ffd000] uppercase tracking-[0.2em] flex items-center gap-1.5">
                 <Crown className="w-4 h-4 text-[#ffd000]" /> Ultimate US VIP
-              </h3>
+              </p>
               <Sparkles className="w-4 h-4 text-[#ffd000] transition-transform duration-500 group-hover:rotate-12 group-hover:scale-110" />
             </div>
 
@@ -392,7 +392,7 @@ export default function PricingSection() {
 
           <div className="relative z-10 flex flex-col h-full">
             <div className="flex items-center justify-between mb-4">
-              <h3 className="text-xs font-black text-[#0a2540] uppercase tracking-[0.2em]">Standard Pass</h3>
+              <p className="text-xs font-black text-[#0a2540] uppercase tracking-[0.2em]">Standard Pass</p>
               <MonitorPlay className="w-5 h-5 text-[#0a2540] transition-transform duration-500 group-hover:rotate-12 group-hover:scale-110" />
             </div>
             <div className="text-3xl font-black text-[#0b0914] mb-2 tracking-tighter uppercase">6 Months</div>

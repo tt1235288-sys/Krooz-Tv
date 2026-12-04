@@ -14,3 +14,83 @@
 .animate-fadeIn {
   animation: fadeIn 0.3s ease-out;
 }
+/* ---------------------------------------------------------------------------
+   Compact class names for long utility lists repeated on the homepage.
+   Each rule is the exact utility list the markup used before (@apply), so
+   rendering is identical; the HTML no longer repeats the full list on every
+   card. Generated: edit the utilities here, not in the components.
+   ------------------------------------------------------------------------- */
+@layer components {
+  .kz-slider-1 { @apply flex-shrink-0 w-32 sm:w-40 md:w-48 lg:w-52 block cursor-pointer text-left bg-transparent border-none p-0 transition-transform duration-300 hover:-translate-y-2; }
+  .kz-slider-2 { @apply relative aspect-[2/3] rounded-xl overflow-hidden bg-[#0b0914] border shadow-lg group-hover:shadow-2xl transition-all duration-300; }
+  .kz-slider-3 { @apply w-full h-full object-cover transition-transform duration-500 group-hover:scale-105; }
+  .kz-home-1 { @apply bg-[#0b0914] text-[#f4f4f6] rounded-3xl p-6 border-2 border-[#0a2540] shadow-lg hover:border-[#ffd000] hover:shadow-[0_15px_30px_rgba(255,208,0,0.25)] hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between; }
+  .kz-home-2 { @apply relative bg-[#f4f4f6] text-[#0b0914] border border-[#e5e7eb] rounded-3xl p-7 flex flex-col justify-between gap-5 hover:border-[#0a2540] hover:shadow-[0_12px_35px_rgba(10,37,64,0.4)] hover:-translate-y-1.5 transition-all duration-300 cursor-pointer shadow-xl overflow-hidden; }
+  .kz-footer-1 { @apply text-[#e5e7eb]/80 hover:text-[#ffd000] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ffd000]/60 rounded; }
+  .kz-home-3 { @apply rounded-2xl bg-[#0a2540]/50 text-[#f4f4f6] border border-[#0a2540] px-4 py-3.5 text-xs font-extrabold uppercase flex items-center gap-3 shadow-md hover:border-[#ffd000] transition-colors; }
+  .kz-home-4 { @apply bg-[#0b0914] text-[#f4f4f6] rounded-[2.5rem] p-8 border-2 border-[#0a2540] shadow-xl hover:border-[#ffd000] hover:shadow-[0_20px_45px_rgba(255,208,0,0.25)] hover:-translate-y-2 transition-all duration-300 flex flex-col justify-between; }
+  .kz-faq-1 { @apply w-full text-left p-5 sm:p-6 flex justify-between items-center gap-4 transition-all duration-300 rounded-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ffd000]/60 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0b0914]; }
+  .kz-partner-1 { @apply relative w-20 h-20 md:w-28 md:h-28 flex items-center justify-center; }
+  .kz-home-5 { @apply mt-4 pt-3 border-t border-[#0a2540] flex items-center justify-between text-[10px] font-extrabold uppercase text-[#ffd000] tracking-widest; }
+  .kz-footer-2 { @apply text-[#e5e7eb]/80 hover:text-[#ffd000] transition-colors block focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ffd000]/60 rounded; }
+  .kz-home-6 { @apply w-14 h-14 rounded-2xl bg-[#0a2540] border border-[#0a2540] flex items-center justify-center shrink-0 group-hover:scale-105 transition-all duration-300 shadow-md; }
+  .kz-price-1 { @apply flex items-center justify-center h-8 w-12 rounded-md overflow-hidden shrink-0 transition-transform duration-300 hover:scale-110; }
+  .kz-home-7 { @apply relative z-10 flex flex-col justify-between bg-[#0b0914] text-[#f4f4f6] rounded-[2.5rem] p-8 sm:p-10 border-2 border-[#0a2540] shadow-[0_15px_35px_rgba(11,9,20,0.3)] hover:border-[#ffd000] hover:shadow-[0_25px_50px_rgba(255,208,0,0.25)] hover:-translate-y-2.5 transition-all duration-300; }
+  .kz-home-8 { @apply w-10 h-10 rounded-xl bg-[#0a2540] flex items-center justify-center shrink-0 border border-[#ffd000]/40 shadow-md; }
+  .kz-footer-3 { @apply relative h-10 w-16 shrink-0 rounded-lg border border-[#ffd000]/50 bg-[#0b0914] backdrop-blur-sm p-1 shadow-sm hover:scale-105 hover:bg-[#ffd000]/30 hover:border-[#ffd000] transition-all duration-200; }
+  .kz-home-9 { @apply w-9 h-9 rounded-xl bg-[#0a2540]/10 border border-[#0a2540]/30 flex items-center justify-center text-[#0a2540] group-hover:bg-[#ffd000] group-hover:text-[#0b0914] group-hover:border-[#ffd000] group-hover:scale-105 transition-all duration-300 shadow-sm; }
+  .kz-home-10 { @apply bg-[#f4f4f6] text-[#0b0914] rounded-3xl p-4 border-2 border-[#e5e7eb] shadow-md hover:border-[#0a2540] hover:shadow-[0_20px_40px_rgba(10,37,64,0.25)] hover:-translate-y-2 transition-all duration-300 flex flex-col justify-between h-full relative; }
+  .kz-home-11 { @apply w-16 h-16 rounded-2xl bg-[#0a2540] border border-[#ffd000]/40 flex items-center justify-center mb-6 shadow-lg shadow-[#0a2540]/30; }
+  .kz-home-12 { @apply absolute top-0 left-0 right-0 h-1.5 bg-[#ffd000] opacity-90 group-hover:opacity-100 transition-opacity duration-300; }
+  .kz-home-13 { @apply w-5 h-5 rounded-full bg-[#0a2540] text-[#ffd000] flex items-center justify-center shrink-0; }
+  .kz-faq-2 { @apply text-[#e5e7eb]/90 font-normal leading-relaxed pl-16 sm:pl-20 pr-6 sm:pr-8 text-sm sm:text-base border-t border-[#e5e7eb]/10 pt-4 mt-1; }
+  .kz-home-14 { @apply bg-[#f4f4f6] text-[#0b0914] rounded-3xl p-8 border border-[#e5e7eb] shadow-xl transition-all hover:-translate-y-2 hover:border-[#0a2540] hover:shadow-2xl duration-300 flex flex-col justify-between; }
+  .kz-home-15 { @apply w-16 h-16 rounded-2xl bg-[#0a2540] text-[#ffd000] shadow-lg shadow-[#0a2540]/40 border border-[#ffd000]/40 group-hover:scale-110 transition-transform duration-300 flex items-center justify-center; }
+  .kz-home-16 { @apply text-xs font-black text-[#0b0914] bg-[#ffd000] border border-[#ffd000] px-2.5 py-1 rounded-xl shrink-0; }
+  .kz-home-17 { @apply pt-6 mt-6 border-t border-[#0a2540] flex items-center justify-between text-xs font-bold text-[#ffd000]; }
+  .kz-home-18 { @apply bg-[#0b0914] text-[#f4f4f6] rounded-3xl border border-[#ffd000]/30 p-5 shadow-lg; }
+  .kz-home-19 { @apply inline-flex items-center gap-1.5 text-[11px] font-black uppercase tracking-widest text-[#0b0914] bg-[#ffd000] px-3.5 py-1.5 rounded-full mb-4 shadow-sm border border-[#ffd000]; }
+  .kz-home-20 { @apply w-9 h-9 rounded-xl bg-[#0a2540] text-[#ffd000] flex items-center justify-center shadow-md group-hover:bg-[#ffd000] group-hover:text-[#0b0914] transition-all duration-300; }
+  .kz-home-21 { @apply text-right bg-[#111827] p-3 rounded-2xl flex-1 border border-[#e5e7eb]/10; }
+  .kz-home-22 { @apply text-left bg-[#111827] p-3 rounded-2xl flex-1 border border-[#ffd000]/30; }
+  .kz-map-1 { @apply bg-[#0b0914] p-6 rounded-xl border border-[#ffd000]/20 shadow-lg hover:border-[#ffd000]/60 hover:shadow-[0_10px_30px_rgba(255,208,0,0.2)] transition-all duration-300; }
+  .kz-home-23 { @apply text-xs font-semibold text-[#0b0914]/75 leading-relaxed pt-2 border-t border-[#0b0914]/10; }
+  .kz-home-24 { @apply rounded-2xl sm:rounded-3xl border border-[#0a2540]/20 bg-[#f4f4f6] p-4 shadow-sm hover:border-[#0a2540] transition-colors; }
+  .kz-home-25 { @apply px-2.5 py-1 bg-[#0b0914]/80 backdrop-blur-md text-[#f4f4f6] text-[10px] font-extrabold uppercase tracking-wider rounded-lg border border-[#e5e7eb]/20; }
+  .kz-home-26 { @apply after:absolute after:inset-0 after:rounded-3xl after:content-[''] focus:outline-none focus-visible:after:ring-2 focus-visible:after:ring-[#0a2540]; }
+  .kz-home-27 { @apply w-14 h-14 rounded-2xl bg-[#0a2540]/10 border border-[#0a2540]/25 flex items-center justify-center shrink-0; }
+  .kz-home-28 { @apply text-lg font-black text-[#0b0914] mb-2.5 group-hover:text-[#0a2540] transition-colors tracking-tight line-clamp-2 uppercase leading-snug; }
+  .kz-home-29 { @apply absolute inset-0 bg-gradient-to-t from-[#0b0914]/80 via-transparent to-transparent opacity-60 group-hover:opacity-40 transition-opacity; }
+  .kz-home-30 { @apply inline-flex items-center gap-2 text-xs font-black text-[#0a2540] uppercase tracking-wider group-hover:text-[#0b0914] transition-colors; }
+  .kz-home-31 { @apply font-black text-[#f4f4f6] text-base uppercase tracking-wider; }
+  .kz-home-32 { @apply flex flex-col items-center p-6 bg-[#f4f4f6] text-[#0b0914] rounded-3xl border border-[#e5e7eb] shadow-lg; }
+  .kz-home-33 { @apply px-3 py-1 bg-[#ffd000] text-[#0b0914] text-[10px] font-black uppercase tracking-widest rounded-lg shadow-md border border-[#ffd000]; }
+  .kz-home-34 { @apply text-base font-black text-[#0b0914] uppercase tracking-wide leading-tight; }
+  .kz-home-35 { @apply text-[#ffd000] text-xs font-black uppercase tracking-wider; }
+  .kz-home-36 { @apply text-[#e5e7eb]/90 font-semibold text-xs leading-relaxed; }
+  .kz-home-37 { @apply text-5xl font-black text-[#0b0914] bg-[#ffd000] px-4 py-1 rounded-2xl shadow-md tracking-tight border border-[#ffd000]; }
+  .kz-geo-1 { @apply relative w-7 h-7 sm:w-8 sm:h-8 md:w-9 md:h-9 rounded-full overflow-hidden shrink-0 shadow-md ring-2 ring-[#e5e7eb] group-hover:ring-[#0a2540] transition-all duration-300; }
+  .kz-footer-4 { @apply text-[10px] font-black uppercase text-[#f4f4f6] group-hover:text-[#ffd000] transition-colors; }
+  .kz-home-38 { @apply text-2xl font-black text-[#f4f4f6] mb-3 uppercase tracking-tight; }
+  .kz-footer-5 { @apply text-[#f4f4f6] font-black mb-5 tracking-widest uppercase text-sm border-b-2 border-[#ffd000] pb-1 inline-block; }
+  .kz-home-39 { @apply mt-1 text-[10px] sm:text-xs font-extrabold uppercase tracking-widest text-[#0b0914]/70; }
+  .kz-home-40 { @apply text-2xl font-black text-[#f4f4f6] mb-3 uppercase tracking-tight group-hover:text-[#ffd000] transition-colors; }
+  .kz-home-41 { @apply text-[#e5e7eb]/90 text-[10px] font-bold uppercase; }
+  .kz-home-42 { @apply text-[#e5e7eb]/50 text-[10px] font-bold uppercase; }
+  .kz-home-43 { @apply text-xs font-black text-[#e5e7eb] uppercase tracking-wider group-hover:text-[#ffd000] transition-colors; }
+  .kz-geo-2 { @apply text-xs sm:text-sm font-bold text-[#0b0914]/85 group-hover:text-[#0a2540] transition-colors whitespace-nowrap flex items-center gap-1; }
+  .kz-home-44 { @apply w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 ease-out; }
+  .kz-home-45 { @apply text-[#e5e7eb]/90 font-medium text-sm leading-relaxed; }
+  .kz-home-46 { @apply text-xs text-[#0b0914]/70 font-extrabold uppercase tracking-widest mt-2; }
+  .kz-home-47 { @apply text-[11px] font-black text-[#0a2540] uppercase tracking-wider flex items-center gap-1; }
+  .kz-home-48 { @apply font-black text-[#0b0914] text-base uppercase tracking-tight flex items-center gap-1.5; }
+  .kz-home-49 { @apply px-4 pb-3 pt-3 border-t border-[#0b0914]/10 flex items-center justify-between mt-auto; }
+  .kz-geo-3 { @apply flex items-center justify-center gap-2.5 cursor-default transition-transform duration-300 hover:scale-105 w-full; }
+  .kz-home-50 { @apply w-12 h-12 rounded-2xl object-cover border-2 border-[#0a2540] shadow-md shrink-0; }
+  .kz-home-51 { @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10; }
+  .kz-home-52 { @apply text-[#0b0914]/70 text-xs font-semibold line-clamp-3 leading-relaxed mb-4; }
+  .kz-home-53 { @apply pt-5 border-t border-[#0a2540] flex items-center justify-between mt-auto; }
+  .kz-home-54 { @apply font-black text-[#0b0914] text-lg uppercase tracking-tight; }
+  .kz-home-55 { @apply text-[#0b0914]/80 font-medium text-base leading-relaxed italic mb-6; }
+  .kz-home-56 { @apply border-t border-[#0a2540]/15 pt-4 flex items-center justify-between; }
+}

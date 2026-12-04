@@ -8,14 +8,26 @@ const nextConfig: NextConfig = {
   // (it was sent on ISR/function responses such as /blog/[slug]).
   poweredByHeader: false,
 
+  // HOMEPAGE SLUG: the homepage lives at /krooz-tv.
+  //  - "/" 301-redirects to /krooz-tv (redirects() below).
+  //  - /krooz-tv is internally rewritten to the app/(home) route, so no new
+  //    page exists: the same homepage is simply served at the new URL.
+  // Redirects run before rewrites and only on the incoming URL, so there is no loop.
   async redirects() {
     return [
-      // Homepage is served at "/" (app/(home)). The old /krooz-tv URL
-      // 301s to "/" so existing links and indexed URLs consolidate.
+      {
+        source: '/',
+        destination: '/krooz-tv',
+        statusCode: 301,
+      },
+    ];
+  },
+
+  async rewrites() {
+    return [
       {
         source: '/krooz-tv',
         destination: '/',
-        statusCode: 301,
       },
     ];
   },
@@ -37,12 +49,12 @@ const nextConfig: NextConfig = {
   //    - X-Robots-Tag: noindex, nofollow (rule 1 below).
   //  Non-production Vercel builds (VERCEL_ENV = preview | development):
   //    - X-Robots-Tag: noindex, nofollow on every host (rule 2 below).
-  //  Redirects: /krooz-tv -> / is a 301 (redirects() above), never 308.
+  //  Redirects: / -> /krooz-tv is a 301 (redirects() above), never 308.
   //
   // Verify after deploy:
-  //   curl -sI https://krooziptv.us/            -> 200, no x-robots-tag
+  //   curl -sI https://krooziptv.us/krooz-tv    -> 200, no x-robots-tag
   //   curl -sI https://<project>.vercel.app/    -> x-robots-tag: noindex, nofollow
-  //   curl -sI https://krooziptv.us/krooz-tv    -> 301, location: /
+  //   curl -sI https://krooziptv.us/            -> 301, location: /krooz-tv
   // ---------------------------------------------------------------------------
   // Keep non-canonical hosts out of the index:
   //  - any *.vercel.app hostname (preview URLs AND the production alias)

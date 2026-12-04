@@ -38,7 +38,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // -------------------------------------------------------------------------
   const corePages: MetadataRoute.Sitemap = [
     {
-      url: baseUrl,
+      // Homepage slug: "/" 301-redirects here (next.config.ts).
+      url: `${baseUrl}/krooz-tv`,
       lastModified: lastmod('/'),
       changeFrequency: 'weekly',
       priority: 1.0,

@@ -124,7 +124,7 @@ export default function Home() {
       <section className="py-28 bg-[#f4f4f6] w-full relative overflow-hidden">
         <div className="absolute inset-0 bg-[radial-gradient(#0b0914_1px,transparent_1px)] [background-size:28px_28px] opacity-[0.06] pointer-events-none" />
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div className="kz-home-51">
           <FadeIn>
             <div className="flex flex-col items-center justify-center text-center max-w-3xl mx-auto mb-20">
               <div className="inline-flex items-center gap-2 bg-[#0a2540]/10 border border-[#0a2540]/25 px-4 py-2 rounded-full mb-6 shadow-sm">
@@ -150,24 +150,24 @@ export default function Home() {
           
           <FadeInStagger className="grid grid-cols-1 lg:grid-cols-3 gap-8 sm:gap-10 relative">
             {/* Step 1 */}
-            <FadeInItem className="group relative z-10 flex flex-col justify-between bg-[#0b0914] text-[#f4f4f6] rounded-[2.5rem] p-8 sm:p-10 border-2 border-[#0a2540] shadow-[0_15px_35px_rgba(11,9,20,0.3)] hover:border-[#ffd000] hover:shadow-[0_25px_50px_rgba(255,208,0,0.25)] hover:-translate-y-2.5 transition-all duration-300">
+            <FadeInItem className="kz-home-7 group">
               <div>
                 <div className="flex items-center justify-between mb-8 relative">
-                  <div className="w-16 h-16 rounded-2xl bg-[#0a2540] text-[#ffd000] shadow-lg shadow-[#0a2540]/40 border border-[#ffd000]/40 group-hover:scale-110 transition-transform duration-300 flex items-center justify-center">
+                  <div className="kz-home-15">
                     <Tv2 className="w-8 h-8 text-[#ffd000]" />
                   </div>
-                  <span className="text-5xl font-black text-[#0b0914] bg-[#ffd000] px-4 py-1 rounded-2xl shadow-md tracking-tight border border-[#ffd000]">
+                  <span className="kz-home-37">
                     01
                   </span>
                 </div>
 
-                <div className="inline-flex items-center gap-1.5 text-[11px] font-black uppercase tracking-widest text-[#0b0914] bg-[#ffd000] px-3.5 py-1.5 rounded-full mb-4 shadow-sm border border-[#ffd000]">
+                <div className="kz-home-19">
                   Step One
                 </div>
 
-                <h3 className="text-2xl font-black text-[#f4f4f6] mb-3 uppercase tracking-tight group-hover:text-[#ffd000] transition-colors">
+                <p className="kz-home-40">
                   Select A Plan
-                </h3>
+                </p>
 
                 <p className="text-[#e5e7eb]/90 text-sm font-medium leading-relaxed mb-6">
                   Choose the Krooz TV subscription that fits your home. Select 1, 2, or 3 device connections with 3, 6, or 12-month duration choices. All plans are billed in USD with zero long-term commitments.
@@ -180,35 +180,35 @@ export default function Home() {
                 </ul>
               </div>
 
-              <div className="pt-5 border-t border-[#0a2540] flex items-center justify-between mt-auto">
-                <span className="text-xs font-black text-[#e5e7eb] uppercase tracking-wider group-hover:text-[#ffd000] transition-colors">
+              <div className="kz-home-53">
+                <span className="kz-home-43">
                   Simple Selection
                 </span>
-                <div className="w-9 h-9 rounded-xl bg-[#0a2540] text-[#ffd000] flex items-center justify-center shadow-md group-hover:bg-[#ffd000] group-hover:text-[#0b0914] transition-all duration-300">
+                <div className="kz-home-20">
                   <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
                 </div>
               </div>
             </FadeInItem>
 
             {/* Step 2 */}
-            <FadeInItem className="group relative z-10 flex flex-col justify-between bg-[#0b0914] text-[#f4f4f6] rounded-[2.5rem] p-8 sm:p-10 border-2 border-[#0a2540] shadow-[0_15px_35px_rgba(11,9,20,0.3)] hover:border-[#ffd000] hover:shadow-[0_25px_50px_rgba(255,208,0,0.25)] hover:-translate-y-2.5 transition-all duration-300">
+            <FadeInItem className="kz-home-7 group">
               <div>
                 <div className="flex items-center justify-between mb-8 relative">
-                  <div className="w-16 h-16 rounded-2xl bg-[#0a2540] text-[#ffd000] shadow-lg shadow-[#0a2540]/40 border border-[#ffd000]/40 group-hover:scale-110 transition-transform duration-300 flex items-center justify-center">
+                  <div className="kz-home-15">
                     <Smartphone className="w-8 h-8 text-[#ffd000]" />
                   </div>
-                  <span className="text-5xl font-black text-[#0b0914] bg-[#ffd000] px-4 py-1 rounded-2xl shadow-md tracking-tight border border-[#ffd000]">
+                  <span className="kz-home-37">
                     02
                   </span>
                 </div>
 
-                <div className="inline-flex items-center gap-1.5 text-[11px] font-black uppercase tracking-widest text-[#0b0914] bg-[#ffd000] px-3.5 py-1.5 rounded-full mb-4 shadow-sm border border-[#ffd000]">
+                <div className="kz-home-19">
                   Step Two
                 </div>
 
-                <h3 className="text-2xl font-black text-[#f4f4f6] mb-3 uppercase tracking-tight group-hover:text-[#ffd000] transition-colors">
+                <p className="kz-home-40">
                   Setup On Chat
-                </h3>
+                </p>
 
                 <p className="text-[#e5e7eb]/90 text-sm font-medium leading-relaxed mb-6">
                   Once you pick your plan, connect with us on chat. We guide you step-by-step to set up Firestick, Smart TV, or mobile devices using IPTV Smarters Pro, IBO Player, or compatible streaming apps. You receive your trial credentials instantly.
@@ -221,35 +221,35 @@ export default function Home() {
                 </ul>
               </div>
 
-              <div className="pt-5 border-t border-[#0a2540] flex items-center justify-between mt-auto">
-                <span className="text-xs font-black text-[#e5e7eb] uppercase tracking-wider group-hover:text-[#ffd000] transition-colors">
+              <div className="kz-home-53">
+                <span className="kz-home-43">
                   Friendly US Support
                 </span>
-                <div className="w-9 h-9 rounded-xl bg-[#0a2540] text-[#ffd000] flex items-center justify-center shadow-md group-hover:bg-[#ffd000] group-hover:text-[#0b0914] transition-all duration-300">
+                <div className="kz-home-20">
                   <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
                 </div>
               </div>
             </FadeInItem>
 
             {/* Step 3 */}
-            <FadeInItem className="group relative z-10 flex flex-col justify-between bg-[#0b0914] text-[#f4f4f6] rounded-[2.5rem] p-8 sm:p-10 border-2 border-[#0a2540] shadow-[0_15px_35px_rgba(11,9,20,0.3)] hover:border-[#ffd000] hover:shadow-[0_25px_50px_rgba(255,208,0,0.25)] hover:-translate-y-2.5 transition-all duration-300">
+            <FadeInItem className="kz-home-7 group">
               <div>
                 <div className="flex items-center justify-between mb-8 relative">
-                  <div className="w-16 h-16 rounded-2xl bg-[#0a2540] text-[#ffd000] shadow-lg shadow-[#0a2540]/40 border border-[#ffd000]/40 group-hover:scale-110 transition-transform duration-300 flex items-center justify-center">
+                  <div className="kz-home-15">
                     <CreditCard className="w-8 h-8 text-[#ffd000]" />
                   </div>
-                  <span className="text-5xl font-black text-[#0b0914] bg-[#ffd000] px-4 py-1 rounded-2xl shadow-md tracking-tight border border-[#ffd000]">
+                  <span className="kz-home-37">
                     03
                   </span>
                 </div>
 
-                <div className="inline-flex items-center gap-1.5 text-[11px] font-black uppercase tracking-widest text-[#0b0914] bg-[#ffd000] px-3.5 py-1.5 rounded-full mb-4 shadow-sm border border-[#ffd000]">
+                <div className="kz-home-19">
                   Step Three
                 </div>
 
-                <h3 className="text-2xl font-black text-[#f4f4f6] mb-3 uppercase tracking-tight group-hover:text-[#ffd000] transition-colors">
+                <p className="kz-home-40">
                   Test Then Upgrade
-                </h3>
+                </p>
 
                 <p className="text-[#e5e7eb]/90 text-sm font-medium leading-relaxed mb-6">
                   Start your free trial and test the performance. Check NFL Sunday channels, browse movie catalogs, and verify stability on your device. Upgrade to a paid plan only when completely satisfied.
@@ -262,11 +262,11 @@ export default function Home() {
                 </ul>
               </div>
 
-              <div className="pt-5 border-t border-[#0a2540] flex items-center justify-between mt-auto">
-                <span className="text-xs font-black text-[#e5e7eb] uppercase tracking-wider group-hover:text-[#ffd000] transition-colors">
+              <div className="kz-home-53">
+                <span className="kz-home-43">
                   Ready To Watch
                 </span>
-                <div className="w-9 h-9 rounded-xl bg-[#0a2540] text-[#ffd000] flex items-center justify-center shadow-md group-hover:bg-[#ffd000] group-hover:text-[#0b0914] transition-all duration-300">
+                <div className="kz-home-20">
                   <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
                 </div>
               </div>
@@ -344,41 +344,41 @@ export default function Home() {
         <div className="bg-[#f4f4f6] text-[#0b0914] border border-[#e5e7eb] rounded-3xl p-8 md:p-12 shadow-2xl">
           <FadeInStagger className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 text-center md:text-left">
             <FadeInItem className="flex items-center gap-4">
-              <div className="w-14 h-14 rounded-2xl bg-[#0a2540]/10 border border-[#0a2540]/25 flex items-center justify-center shrink-0">
+              <div className="kz-home-27">
                 <Lock className="w-7 h-7 text-[#0a2540]" />
               </div>
               <div>
-                <div className="font-black text-[#0b0914] text-lg uppercase tracking-tight">Secure Payment Options</div>
+                <div className="kz-home-54">Secure Payment Options</div>
                 <p className="text-[#0b0914]/70 font-medium text-xs mt-1">Encrypted checkout supporting Credit Cards, PayPal, Bank Transfers, and Crypto</p>
               </div>
             </FadeInItem>
 
             <FadeInItem className="flex items-center gap-4">
-              <div className="w-14 h-14 rounded-2xl bg-[#0a2540]/10 border border-[#0a2540]/25 flex items-center justify-center shrink-0">
+              <div className="kz-home-27">
                 <ThumbsUp className="w-7 h-7 text-[#0a2540]" />
               </div>
               <div>
-                <div className="font-black text-[#0b0914] text-lg uppercase tracking-tight">Free Trial Option</div>
+                <div className="kz-home-54">Free Trial Option</div>
                 <p className="text-[#0b0914]/70 font-medium text-xs mt-1">Test Krooz TV stream performance on your device before deciding to subscribe</p>
               </div>
             </FadeInItem>
 
             <FadeInItem className="flex items-center gap-4">
-              <div className="w-14 h-14 rounded-2xl bg-[#0a2540]/10 border border-[#0a2540]/25 flex items-center justify-center shrink-0">
+              <div className="kz-home-27">
                 <LifeBuoy className="w-7 h-7 text-[#0a2540]" />
               </div>
               <div>
-                <div className="font-black text-[#0b0914] text-lg uppercase tracking-tight">Chat Setup Guide</div>
+                <div className="kz-home-54">Chat Setup Guide</div>
                 <p className="text-[#0b0914]/70 font-medium text-xs mt-1">Our technical team provides step-by-step assistance directly via chat</p>
               </div>
             </FadeInItem>
 
             <FadeInItem className="flex items-center gap-4">
-              <div className="w-14 h-14 rounded-2xl bg-[#0a2540]/10 border border-[#0a2540]/25 flex items-center justify-center shrink-0">
+              <div className="kz-home-27">
                 <Medal className="w-7 h-7 text-[#0a2540]" />
               </div>
               <div>
-                <div className="font-black text-[#0b0914] text-lg uppercase tracking-tight">Optimized Server Network</div>
+                <div className="kz-home-54">Optimized Server Network</div>
                 <p className="text-[#0b0914]/70 font-medium text-xs mt-1">Dedicated network capacity ensures smooth streaming during major events</p>
               </div>
             </FadeInItem>
@@ -388,7 +388,7 @@ export default function Home() {
 
       {/* Animated Statistics Section */}
       <section className="py-24 bg-[#0a2540] relative overflow-hidden border-y border-[#e5e7eb]/10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div className="kz-home-51">
           <FadeIn className="text-center mb-12">
             <h2 className="text-4xl md:text-5xl font-black text-[#f4f4f6] mb-4 uppercase tracking-tight">
               {CONSTANTS.BRAND_NAME} PERFORMANCE METRICS
@@ -398,29 +398,29 @@ export default function Home() {
             </p>
           </FadeIn>
           <FadeInStagger className="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-12 text-center">
-            <FadeInItem className="flex flex-col items-center p-6 bg-[#f4f4f6] text-[#0b0914] rounded-3xl border border-[#e5e7eb] shadow-lg">
+            <FadeInItem className="kz-home-32">
               <span className="text-5xl md:text-7xl font-black text-[#0a2540] mb-2">
                 <AnimatedCounter value={15} suffix="K+" />
               </span>
-              <span className="text-xs text-[#0b0914]/70 font-extrabold uppercase tracking-widest mt-2">Active Subscribers</span>
+              <span className="kz-home-46">Active Subscribers</span>
             </FadeInItem>
-            <FadeInItem className="flex flex-col items-center p-6 bg-[#f4f4f6] text-[#0b0914] rounded-3xl border border-[#e5e7eb] shadow-lg">
+            <FadeInItem className="kz-home-32">
               <span className="text-5xl md:text-7xl font-black text-[#0a2540] mb-2">
                 <AnimatedCounter value={36} suffix="K+" />
               </span>
-              <span className="text-xs text-[#0b0914]/70 font-extrabold uppercase tracking-widest mt-2">Live Channels</span>
+              <span className="kz-home-46">Live Channels</span>
             </FadeInItem>
-            <FadeInItem className="flex flex-col items-center p-6 bg-[#f4f4f6] text-[#0b0914] rounded-3xl border border-[#e5e7eb] shadow-lg">
+            <FadeInItem className="kz-home-32">
               <span className="text-5xl md:text-7xl font-black text-[#0a2540] mb-2">
                 <AnimatedCounter value={120} suffix="K+" />
               </span>
-              <span className="text-xs text-[#0b0914]/70 font-extrabold uppercase tracking-widest mt-2">On Demand Titles</span>
+              <span className="kz-home-46">On Demand Titles</span>
             </FadeInItem>
-            <FadeInItem className="flex flex-col items-center p-6 bg-[#f4f4f6] text-[#0b0914] rounded-3xl border border-[#e5e7eb] shadow-lg">
+            <FadeInItem className="kz-home-32">
               <span className="text-5xl md:text-7xl font-black text-[#0a2540] mb-2">
                 <AnimatedCounter value={99.9} decimals={1} suffix="%" />
               </span>
-              <span className="text-xs text-[#0b0914]/70 font-extrabold uppercase tracking-widest mt-2">Server Uptime</span>
+              <span className="kz-home-46">Server Uptime</span>
             </FadeInItem>
           </FadeInStagger>
         </div>
@@ -441,7 +441,7 @@ export default function Home() {
       <section className="py-24 bg-[#f4f4f6] relative overflow-hidden border-t border-[#0b0914]/5">
         <div className="absolute inset-0 bg-[radial-gradient(#0a2540_1px,transparent_1px)] [background-size:32px_32px] opacity-[0.05] pointer-events-none" />
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div className="kz-home-51">
           <FadeIn className="text-center mb-20">
             <div className="inline-flex items-center gap-2 bg-[#0a2540]/10 border border-[#0a2540]/25 px-4 py-2 rounded-full mb-6">
               <span className="w-2.5 h-2.5 rounded-full bg-[#0a2540] animate-pulse" />
@@ -515,15 +515,15 @@ export default function Home() {
                 desc: "Stream on multiple screens in your home using Firestick, Android TV, Smart TV, or mobile devices simultaneously." 
               }
             ].map((item, idx) => (
-              <div key={idx} className="bg-[#0b0914] text-[#f4f4f6] rounded-[2.5rem] p-8 border-2 border-[#0a2540] shadow-xl hover:border-[#ffd000] hover:shadow-[0_20px_45px_rgba(255,208,0,0.25)] hover:-translate-y-2 transition-all duration-300 flex flex-col justify-between">
+              <div key={idx} className="kz-home-4">
                 <div>
-                  <div className="w-16 h-16 rounded-2xl bg-[#0a2540] border border-[#ffd000]/40 flex items-center justify-center mb-6 shadow-lg shadow-[#0a2540]/30">
+                  <div className="kz-home-11">
                     {item.iconSvg}
                   </div>
-                  <h3 className="text-2xl font-black text-[#f4f4f6] mb-3 uppercase tracking-tight">{item.title}</h3>
-                  <p className="text-[#e5e7eb]/90 font-medium text-sm leading-relaxed">{item.desc}</p>
+                  <p className="kz-home-38">{item.title}</p>
+                  <p className="kz-home-45">{item.desc}</p>
                 </div>
-                <div className="pt-6 mt-6 border-t border-[#0a2540] flex items-center justify-between text-xs font-bold text-[#ffd000]">
+                <div className="kz-home-17">
                   <span className="uppercase tracking-wider">Key Feature</span>
                   <span className="w-2 h-2 rounded-full bg-[#ffd000]" />
                 </div>
@@ -628,17 +628,17 @@ export default function Home() {
                 )
               }
             ].map((item, idx) => (
-              <div key={idx} className="bg-[#0b0914] text-[#f4f4f6] rounded-3xl p-6 border-2 border-[#0a2540] shadow-lg hover:border-[#ffd000] hover:shadow-[0_15px_30px_rgba(255,208,0,0.25)] hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
+              <div key={idx} className="kz-home-1">
                 <div>
                   <div className="flex items-center gap-3 mb-4">
-                    <div className="w-10 h-10 rounded-xl bg-[#0a2540] flex items-center justify-center shrink-0 border border-[#ffd000]/40 shadow-md">
+                    <div className="kz-home-8">
                       {item.iconSvg}
                     </div>
-                    <h3 className="font-black text-[#f4f4f6] text-base uppercase tracking-wider">{item.cat}</h3>
+                    <p className="kz-home-31">{item.cat}</p>
                   </div>
-                  <p className="text-[#e5e7eb]/90 font-semibold text-xs leading-relaxed">{item.channels}</p>
+                  <p className="kz-home-36">{item.channels}</p>
                 </div>
-                <div className="mt-4 pt-3 border-t border-[#0a2540] flex items-center justify-between text-[10px] font-extrabold uppercase text-[#ffd000] tracking-widest">
+                <div className="kz-home-5">
                   <span>HD & 4K Quality</span>
                   <span>On Air</span>
                 </div>
@@ -718,8 +718,8 @@ export default function Home() {
                   '120,000+ On Demand Titles Available', 
                   'Compatible with Firestick, TV & Mobile'
                 ].map((item) => (
-                  <div key={item} className="rounded-2xl bg-[#0a2540]/50 text-[#f4f4f6] border border-[#0a2540] px-4 py-3.5 text-xs font-extrabold uppercase flex items-center gap-3 shadow-md hover:border-[#ffd000] transition-colors">
-                    <div className="w-5 h-5 rounded-full bg-[#0a2540] text-[#ffd000] flex items-center justify-center shrink-0">
+                  <div key={item} className="kz-home-3">
+                    <div className="kz-home-13">
                       <Check className="w-3.5 h-3.5 stroke-[3]" />
                     </div>
                     <span>{item}</span>
@@ -769,8 +769,8 @@ export default function Home() {
                   'Low Latency High Frame Rate Feeds', 
                   'Dedicated Sports Channels & ESPN'
                 ].map((item) => (
-                  <div key={item} className="rounded-2xl bg-[#0a2540]/50 text-[#f4f4f6] border border-[#0a2540] px-4 py-3.5 text-xs font-extrabold uppercase flex items-center gap-3 shadow-md hover:border-[#ffd000] transition-colors">
-                    <div className="w-5 h-5 rounded-full bg-[#0a2540] text-[#ffd000] flex items-center justify-center shrink-0">
+                  <div key={item} className="kz-home-3">
+                    <div className="kz-home-13">
                       <Check className="w-3.5 h-3.5 stroke-[3]" />
                     </div>
                     <span>{item}</span>
@@ -826,7 +826,7 @@ export default function Home() {
 
       {/* Comparison Table */}
       <section className="py-24 relative overflow-hidden bg-[#0a2540]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div className="kz-home-51">
           <FadeIn className="text-center mb-12">
             <div className="inline-flex items-center gap-2 bg-[#0b0914]/40 px-4 py-2 rounded-full border border-[#ffd000]/50 mb-6">
               <BarChart className="w-4 h-4 text-[#ffd000]" />
@@ -899,18 +899,18 @@ export default function Home() {
               { feature: "Sports Events", us: "Included", cable: "Extra Monthly Fees" },
               { feature: "International Feeds", us: "Global Networks", cable: "Extra Add-ons" }
             ].map((row, idx) => (
-              <div key={idx} className="bg-[#0b0914] text-[#f4f4f6] rounded-3xl border border-[#ffd000]/30 p-5 shadow-lg">
+              <div key={idx} className="kz-home-18">
                 <div className="text-center mb-3">
-                  <span className="text-[#ffd000] text-xs font-black uppercase tracking-wider">{row.feature}</span>
+                  <span className="kz-home-35">{row.feature}</span>
                 </div>
                 <div className="flex justify-between items-center gap-2">
-                  <div className="text-left bg-[#111827] p-3 rounded-2xl flex-1 border border-[#ffd000]/30">
+                  <div className="kz-home-22">
                     <div className="text-[#ffd000] font-black text-sm">{row.us}</div>
-                    <div className="text-[#e5e7eb]/90 text-[10px] font-bold uppercase">Krooz TV</div>
+                    <div className="kz-home-41">Krooz TV</div>
                   </div>
-                  <div className="text-right bg-[#111827] p-3 rounded-2xl flex-1 border border-[#e5e7eb]/10">
+                  <div className="kz-home-21">
                     <div className="text-[#e5e7eb]/60 line-through text-sm">{row.cable}</div>
-                    <div className="text-[#e5e7eb]/50 text-[10px] font-bold uppercase">Cable TV</div>
+                    <div className="kz-home-42">Cable TV</div>
                   </div>
                 </div>
               </div>
@@ -956,7 +956,7 @@ export default function Home() {
                 role: "Chicago, IL" 
               }
             ].map((testimonial, idx) => (
-              <div key={idx} className="bg-[#f4f4f6] text-[#0b0914] rounded-3xl p-8 border border-[#e5e7eb] shadow-xl transition-all hover:-translate-y-2 hover:border-[#0a2540] hover:shadow-2xl duration-300 flex flex-col justify-between">
+              <div key={idx} className="kz-home-14">
                 <div>
                   <div className="flex items-center justify-between gap-4 mb-6">
                     <div className="flex items-center gap-3">
@@ -965,10 +965,10 @@ export default function Home() {
                         alt={testimonial.name}
                         width={48}
                         height={48} 
-                        className="w-12 h-12 rounded-2xl object-cover border-2 border-[#0a2540] shadow-md shrink-0" 
+                        className="kz-home-50" 
                       />
                       <div>
-                        <div className="font-black text-[#0b0914] text-base uppercase tracking-tight flex items-center gap-1.5">
+                        <div className="kz-home-48">
                           {testimonial.name}
                           <UserCheck className="w-4 h-4 text-[#0a2540]" />
                         </div>
@@ -983,13 +983,13 @@ export default function Home() {
                     </div>
                   </div>
 
-                  <p className="text-[#0b0914]/80 font-medium text-base leading-relaxed italic mb-6">
+                  <p className="kz-home-55">
                     &quot;{testimonial.text}&quot;
                   </p>
                 </div>
 
-                <div className="border-t border-[#0a2540]/15 pt-4 flex items-center justify-between">
-                  <span className="text-[11px] font-black text-[#0a2540] uppercase tracking-wider flex items-center gap-1">
+                <div className="kz-home-56">
+                  <span className="kz-home-47">
                     <ShieldCheck className="w-3.5 h-3.5 text-[#0a2540]" /> Verified Subscriber
                   </span>
                   <span className="text-[11px] font-bold text-[#0b0914]/50 uppercase">United States 🇺🇸</span>
@@ -1005,7 +1005,7 @@ export default function Home() {
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[300px] bg-[#0a2540]/40 blur-[120px] pointer-events-none rounded-full" />
         <div className="absolute inset-0 bg-[linear-gradient(to_right,#0a25400a_1px,transparent_1px),linear-gradient(to_bottom,#0a25400a_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_50%,#000_70%,transparent_100%)] pointer-events-none" />
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div className="kz-home-51">
           <FadeIn className="text-center mb-16">
             <div className="inline-flex items-center gap-2 bg-[#0a2540]/60 px-4 py-2 rounded-full border border-[#ffd000]/40 backdrop-blur-md mb-6">
               <span className="w-2 h-2 rounded-full bg-[#ffd000] animate-pulse" />
@@ -1070,31 +1070,31 @@ export default function Home() {
               return (
                 <div 
                   key={device.tag} 
-                  className="group relative bg-[#f4f4f6] text-[#0b0914] border border-[#e5e7eb] rounded-3xl p-7 flex flex-col justify-between gap-5 hover:border-[#0a2540] hover:shadow-[0_12px_35px_rgba(10,37,64,0.4)] hover:-translate-y-1.5 transition-all duration-300 cursor-pointer shadow-xl overflow-hidden"
+                  className="kz-home-2 group"
                 >
-                  <div className="absolute top-0 left-0 right-0 h-1.5 bg-[#ffd000] opacity-90 group-hover:opacity-100 transition-opacity duration-300" />
+                  <div className="kz-home-12" />
 
                   <div className="flex items-start justify-between gap-4">
                     <div className="flex items-center gap-4">
-                      <div className="w-14 h-14 rounded-2xl bg-[#0a2540] border border-[#0a2540] flex items-center justify-center shrink-0 group-hover:scale-105 transition-all duration-300 shadow-md">
+                      <div className="kz-home-6">
                         <Icon className="w-7 h-7 text-[#ffd000] transition-all duration-300" />
                       </div>
                       <div>
-                        <h3 className="text-base font-black text-[#0b0914] uppercase tracking-wide leading-tight">
+                        <p className="kz-home-34">
                           {device.tag}
-                        </h3>
+                        </p>
                         <p className="text-xs font-bold text-[#0a2540] mt-0.5">
                           {device.desc}
                         </p>
                       </div>
                     </div>
 
-                    <span className="text-xs font-black text-[#0b0914] bg-[#ffd000] border border-[#ffd000] px-2.5 py-1 rounded-xl shrink-0">
+                    <span className="kz-home-16">
                       {device.code}
                     </span>
                   </div>
 
-                  <p className="text-xs font-semibold text-[#0b0914]/75 leading-relaxed pt-2 border-t border-[#0b0914]/10">
+                  <p className="kz-home-23">
                     {device.detail}
                   </p>
                 </div>
@@ -1145,7 +1145,7 @@ export default function Home() {
               // its ::after covers the card (the nearest `relative` ancestor),
               // so the whole card stays clickable exactly as before.
               <div key={post.id} className="group cursor-pointer h-full">
-                  <div className="bg-[#f4f4f6] text-[#0b0914] rounded-3xl p-4 border-2 border-[#e5e7eb] shadow-md hover:border-[#0a2540] hover:shadow-[0_20px_40px_rgba(10,37,64,0.25)] hover:-translate-y-2 transition-all duration-300 flex flex-col justify-between h-full relative">
+                  <div className="kz-home-10">
                     
                     <div>
                       <div className="relative aspect-[16/10] rounded-2xl overflow-hidden bg-[#0b0914]">
@@ -1155,46 +1155,46 @@ export default function Home() {
                           width={800} 
                           height={450} 
                           loading="lazy" 
-                          className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 ease-out" 
+                          className="kz-home-44" 
                           sizes="(max-width: 768px) 100vw, 33vw" 
                         />
-                        <div className="absolute inset-0 bg-gradient-to-t from-[#0b0914]/80 via-transparent to-transparent opacity-60 group-hover:opacity-40 transition-opacity" />
+                        <div className="kz-home-29" />
                         
                         <div className="absolute top-3 left-3 flex items-center gap-2">
-                          <span className="px-3 py-1 bg-[#ffd000] text-[#0b0914] text-[10px] font-black uppercase tracking-widest rounded-lg shadow-md border border-[#ffd000]">
+                          <span className="kz-home-33">
                             {post.author || "Setup Guide"}
                           </span>
                         </div>
 
                         <div className="absolute bottom-3 right-3">
-                          <span className="px-2.5 py-1 bg-[#0b0914]/80 backdrop-blur-md text-[#f4f4f6] text-[10px] font-extrabold uppercase tracking-wider rounded-lg border border-[#e5e7eb]/20">
+                          <span className="kz-home-25">
                             {post.readTime ?? '5 min read'}
                           </span>
                         </div>
                       </div>
 
                       <div className="p-4 pt-6">
-                        <h3 className="text-lg font-black text-[#0b0914] mb-2.5 group-hover:text-[#0a2540] transition-colors tracking-tight line-clamp-2 uppercase leading-snug">
+                        <h3 className="kz-home-28">
                           <Link
                             href={`/blog/${post.slug}`}
-                            className="after:absolute after:inset-0 after:rounded-3xl after:content-[''] focus:outline-none focus-visible:after:ring-2 focus-visible:after:ring-[#0a2540]"
+                            className="kz-home-26"
                           >
                             {post.title}
                           </Link>
                         </h3>
 
-                        <p className="text-[#0b0914]/70 text-xs font-semibold line-clamp-3 leading-relaxed mb-4">
+                        <p className="kz-home-52">
                           {post.excerpt}
                         </p>
                       </div>
                     </div>
 
-                    <div className="px-4 pb-3 pt-3 border-t border-[#0b0914]/10 flex items-center justify-between mt-auto">
-                      <span className="inline-flex items-center gap-2 text-xs font-black text-[#0a2540] uppercase tracking-wider group-hover:text-[#0b0914] transition-colors">
+                    <div className="kz-home-49">
+                      <span className="kz-home-30">
                         Read Article
                       </span>
                       
-                      <div className="w-9 h-9 rounded-xl bg-[#0a2540]/10 border border-[#0a2540]/30 flex items-center justify-center text-[#0a2540] group-hover:bg-[#ffd000] group-hover:text-[#0b0914] group-hover:border-[#ffd000] group-hover:scale-105 transition-all duration-300 shadow-sm">
+                      <div className="kz-home-9">
                         <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
                       </div>
                     </div>
@@ -1241,9 +1241,9 @@ export default function Home() {
                   ['99.99%', 'Server Uptime'],
                   ['24/7', 'Technical Support'],
                 ].map(([value, label]) => (
-                  <div key={label} className="rounded-2xl sm:rounded-3xl border border-[#0a2540]/20 bg-[#f4f4f6] p-4 shadow-sm hover:border-[#0a2540] transition-colors">
+                  <div key={label} className="kz-home-24">
                     <div className="text-2xl sm:text-3xl font-black text-[#0b0914]">{value}</div>
-                    <div className="mt-1 text-[10px] sm:text-xs font-extrabold uppercase tracking-widest text-[#0b0914]/70">{label}</div>
+                    <div className="kz-home-39">{label}</div>
                   </div>
                 ))}
               </div>

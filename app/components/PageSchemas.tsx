@@ -225,7 +225,7 @@ export function HomeServiceSchema({
       {
         '@type': 'WebPage',
         '@id': `${SITE_URL}/#webpage`,
-        url: SITE_URL,
+        url: `${SITE_URL}/krooz-tv`,
         name,
         description,
         inLanguage: CONSTANTS.LANGUAGE,

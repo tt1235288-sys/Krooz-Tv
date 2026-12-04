@@ -1,5 +1,5 @@
 // app/(home)/layout.tsx
-// Homepage segment layout ("/"). Metadata + WebPage/Service JSON-LD only — the root layout (app/layout.tsx)
+// Homepage segment layout (served at "/krooz-tv"). Metadata + WebPage/Service JSON-LD only — the root layout (app/layout.tsx)
 // already renders <html>, <body>, Header, Footer, analytics and the site-wide
 // Organization + WebSite JSON-LD. Do NOT render those again here.
 import type { Metadata } from 'next';
@@ -8,7 +8,8 @@ import { HomeServiceSchema } from '../components/PageSchemas';
 
 const BRAND = CONSTANTS.BRAND_NAME;
 const SITE_URL = CONSTANTS.SITE_URL.replace(/\/$/, '');
-const PAGE_URL = SITE_URL;
+// Homepage slug: served at /krooz-tv ("/" 301-redirects here, see next.config.ts).
+const PAGE_URL = `${SITE_URL}/krooz-tv`;
 
 // ---------------------------------------------------------------------------
 // SEO STRINGS
@@ -143,14 +144,7 @@ export const metadata: Metadata = {
         type: 'image/png',
       },
     ],
-
-    other: [
-      {
-        rel: 'mask-icon',
-        url: '/img/favicons/safari-pinned-tab.svg',
-        color: '#0b0914',
-      },
-    ],
+    // No mask-icon: safari-pinned-tab.svg was removed with the favicon update.
   },
 
   manifest: '/img/favicons/site.webmanifest',

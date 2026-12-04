@@ -90,14 +90,14 @@ export default function GlobalServerMap() {
             return (
               <div
                 key={feature.title}
-                className="bg-[#0b0914] p-6 rounded-xl border border-[#ffd000]/20 shadow-lg hover:border-[#ffd000]/60 hover:shadow-[0_10px_30px_rgba(255,208,0,0.2)] transition-all duration-300"
+                className="kz-map-1"
               >
                 <div className="flex justify-center mb-3">
                   <Icon className="h-6 w-6 text-[#ffd000]" aria-hidden="true" />
                 </div>
-                <h3 className="text-base font-black uppercase text-[#f4f4f6]">
+                <p className="text-base font-black uppercase text-[#f4f4f6]">
                   {feature.title}
-                </h3>
+                </p>
                 <p className="text-xs text-[#e5e7eb]/80 mt-1 font-medium">
                   {feature.desc}
                 </p>
