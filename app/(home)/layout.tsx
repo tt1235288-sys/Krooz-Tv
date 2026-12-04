@@ -21,7 +21,7 @@ const clampDescription = (s: string, max = 160): string =>
   s.length <= max ? s : s.slice(0, max - 3).trimEnd() + '...';
 
 const SEO_TITLE = clampTitle(
-  'Krooz TV - Smart 4K Streaming, Sports & Movies'
+  'Krooz TV | Best IPTV Streaming for Live Sports, Movies & TV'
 );
 
 const SEO_DESCRIPTION = clampDescription(
