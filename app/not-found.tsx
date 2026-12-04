@@ -2,8 +2,16 @@
 // unmatched routes.
 import Link from 'next/link';
 import Image from 'next/image';
-import { CONSTANTS } from '@/lib/seo';
+import type { Metadata } from 'next';
+import { CONSTANTS, NOINDEX_ROBOTS } from '@/lib/seo';
 import { Home, ArrowLeft, Search, Tv, Film } from 'lucide-react';
+
+// Head tags only. Without this, 404 responses inherited the root layout's
+// "index, follow" (next to Next's own "noindex") and the homepage title.
+export const metadata: Metadata = {
+  title: 'Page Not Found',
+  robots: NOINDEX_ROBOTS,
+};
 
 export default function NotFound() {
   return (
