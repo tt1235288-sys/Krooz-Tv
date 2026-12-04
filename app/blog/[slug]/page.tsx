@@ -206,9 +206,11 @@ export async function generateMetadata({ params }: Props) {
     };
   }
 
-  const shortTitle = clampTitle(post.title);
+  // An explicit seoTitle is hand-written to fit; only the fallback is clamped.
+  const shortTitle = post.seoTitle ?? clampTitle(post.title);
   const description = clampDescription(
-    post.description ||
+    post.seoDescription ||
+      post.description ||
       post.excerpt ||
       `Read the full ${BRAND} guide and tips for IPTV streaming in the USA.`
   );
@@ -230,11 +232,6 @@ export async function generateMetadata({ params }: Props) {
     publisher: BRAND,
     alternates: {
       canonical: canonicalUrl,
-      languages: {
-        'en-US': canonicalUrl,
-        'en-CA': canonicalUrl,
-        'x-default': canonicalUrl,
-      },
     },
     openGraph: {
       title: shortTitle,
@@ -244,7 +241,7 @@ export async function generateMetadata({ params }: Props) {
       locale: CONSTANTS.LOCALE,
       type: 'article',
       publishedTime: post.date,
-      modifiedTime: post.date,
+      modifiedTime: post.updated ?? post.date,
       authors: [post.author],
       images: [{ url: imageUrl, width: 1200, height: 630, alt: post.title }],
     },
@@ -349,7 +346,7 @@ export default async function BlogPostPage({ params }: Props) {
         },
         thumbnailUrl: imageUrl,
         datePublished: post.date,
-        dateModified: post.date,
+        dateModified: post.updated ?? post.date,
         inLanguage: LANGUAGE,
         author: { '@id': authorId },
         publisher: { '@id': orgId },
@@ -384,7 +381,7 @@ export default async function BlogPostPage({ params }: Props) {
         primaryImageOfPage: { '@id': `${canonicalUrl}/#primaryimage` },
         breadcrumb: { '@id': `${canonicalUrl}/#breadcrumb` },
         datePublished: post.date,
-        dateModified: post.date,
+        dateModified: post.updated ?? post.date,
         potentialAction: {
           '@type': 'ReadAction',
           target: [canonicalUrl],

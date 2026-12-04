@@ -19,7 +19,8 @@ const PAGE_URL = `${SITE_URL}/dmca`;
 export const metadata = generateSEOMetadata(
   'DMCA & Copyright Policy',
   `Read the official DMCA and copyright policy of Krooz TV. Information on copyright protection and the procedure for filing takedown requests.`,
-  '/dmca'
+  '/dmca',
+  { noindex: true } // legal page: kept out of the index and the sitemap
 );
 
 // ---------------------------------------------------------------------------

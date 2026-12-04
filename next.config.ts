@@ -4,6 +4,10 @@ import type { NextConfig } from 'next';
 const nextConfig: NextConfig = {
   reactStrictMode: true,
 
+  // Do not advertise the framework in an "X-Powered-By: Next.js" header
+  // (it was sent on ISR/function responses such as /blog/[slug]).
+  poweredByHeader: false,
+
   async redirects() {
     return [
       // Homepage is served at "/" (app/(home)). The old /krooz-tv URL

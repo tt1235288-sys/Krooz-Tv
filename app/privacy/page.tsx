@@ -20,7 +20,8 @@ const PAGE_URL = `${SITE_URL}/privacy`;
 export const metadata = generateSEOMetadata(
   'Privacy Policy & Data Protection',
   `Read how Krooz TV safeguards your privacy and personal data in compliance with US privacy regulations, GDPR (EU), and CCPA (California). 100% confidential.`,
-  '/privacy'
+  '/privacy',
+  { noindex: true } // legal page: kept out of the index and the sitemap
 );
 
 // ---------------------------------------------------------------------------

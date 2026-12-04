@@ -50,7 +50,8 @@ const RECOMMEND_PERCENT = String(REVIEW_STATS?.recommendPercent ?? 98);
 // METADATA
 // ---------------------------------------------------------------------------
 export const metadata = generateSEOMetadata(
-  `Krooz TV Subscription Reviews | Verified US Customer Feedback 2026`,
+  // <= 60 chars: the previous title was cut to "...Verified US Customer…"
+  `Krooz TV Reviews | Verified US Customer Feedback`,
   `Read ${REVIEW_COUNT}+ verified Krooz TV reviews from US customers. Rated ${RATING_VALUE}/5 for 4K streaming, 36,000+ channels, and 24/7 support.`,
   '/reviews'
 );
@@ -133,29 +134,24 @@ function buildReviewsSchema() {
           '@id': `${SITE_URL}/#brand`,
           name: BRAND,
         },
-        aggregateRating: {
-          '@type': 'AggregateRating',
-          ratingValue: RATING_VALUE,
-          reviewCount: REVIEW_COUNT,
-          bestRating: '5',
-          worstRating: '1',
-        },
+        // The reviews displayed on this page, nested so the Product node is a
+        // valid item (Google requires offers, review or aggregateRating).
+        // No aggregateRating: only the reviews actually shown are marked up.
+        review: reviews.map((rev, index) => ({
+          '@type': 'Review',
+          '@id': `${PAGE_URL}/#review-${index + 1}`,
+          reviewRating: {
+            '@type': 'Rating',
+            ratingValue: String(rev.rating),
+            bestRating: '5',
+            worstRating: '1',
+          },
+          author: { '@type': 'Person', name: rev.name },
+          reviewBody: rev.text,
+          name: rev.title,
+          datePublished: rev.date,
+        })),
       },
-      ...reviews.map((rev, index) => ({
-        '@type': 'Review',
-        '@id': `${PAGE_URL}/#review-${index + 1}`,
-        reviewRating: {
-          '@type': 'Rating',
-          ratingValue: String(rev.rating),
-          bestRating: '5',
-          worstRating: '1',
-        },
-        author: { '@type': 'Person', name: rev.name },
-        reviewBody: rev.text,
-        name: rev.title,
-        datePublished: rev.date,
-        itemReviewed: { '@id': productId },
-      })),
       {
         '@type': 'BreadcrumbList',
         '@id': `${PAGE_URL}/#breadcrumb`,

@@ -2,7 +2,14 @@
 import { MetadataRoute } from 'next';
 import { CONSTANTS } from '@/lib/seo';
 import { blogPosts } from '@/lib/blog';
-import { channelsData } from '@/lib/channels-data';
+
+// ---------------------------------------------------------------------------
+// SCOPE — only indexable, self-canonical URLs belong here.
+// Deliberately EXCLUDED (they carry <meta name="robots" content="noindex">):
+//   - legal pages: /terms, /privacy, /refund-policy, /dmca
+//   - channel category pages: /channels/* (and /channels, which is a 404)
+// A noindex URL in the sitemap sends Google contradictory signals.
+// ---------------------------------------------------------------------------
 
 // ---------------------------------------------------------------------------
 // LAST MODIFIED — static per route (date of the last change to the route's
@@ -11,19 +18,14 @@ import { channelsData } from '@/lib/channels-data';
 // ---------------------------------------------------------------------------
 const LASTMOD: Record<string, string> = {
   '/': '2026-12-03',
-  '/pricing': '2026-10-30',
+  '/pricing': '2026-12-03',
   '/setup': '2026-10-30',
   '/reseller': '2026-10-30',
-  '/reviews': '2026-10-30',
+  '/reviews': '2026-12-03',
   '/faq': '2026-10-30',
   '/blog': '2026-10-30',
   '/support': '2026-10-30',
   '/about': '2026-10-30',
-  '/channels/*': '2026-10-30',
-  '/terms': '2026-10-30',
-  '/privacy': '2026-10-30',
-  '/refund-policy': '2026-10-30',
-  '/dmca': '2026-10-30',
 };
 
 const lastmod = (route: string): Date => new Date(`${LASTMOD[route]}T00:00:00Z`);
@@ -91,65 +93,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
   ];
 
-  // (No /channels index entry: the route does not exist — it returned 404.)
-
   // -------------------------------------------------------------------------
-  // 3. LEGAL & POLICY PAGES
-  // -------------------------------------------------------------------------
-  const legalPages: MetadataRoute.Sitemap = [
-    {
-      url: `${baseUrl}/terms`,
-      lastModified: lastmod('/terms'),
-      changeFrequency: 'yearly',
-      priority: 0.3,
-    },
-    {
-      url: `${baseUrl}/privacy`,
-      lastModified: lastmod('/privacy'),
-      changeFrequency: 'yearly',
-      priority: 0.3,
-    },
-    {
-      url: `${baseUrl}/refund-policy`,
-      lastModified: lastmod('/refund-policy'),
-      changeFrequency: 'yearly',
-      priority: 0.3,
-    },
-    {
-      url: `${baseUrl}/dmca`,
-      lastModified: lastmod('/dmca'),
-      changeFrequency: 'yearly',
-      priority: 0.3,
-    },
-  ];
-
-  // -------------------------------------------------------------------------
-  // 4. DYNAMIC CHANNEL CATEGORIES
-  // -------------------------------------------------------------------------
-  const channelPages: MetadataRoute.Sitemap = channelsData.map((category) => ({
-    url: `${baseUrl}/channels/${category.slug}`,
-    lastModified: lastmod('/channels/*'),
-    changeFrequency: 'weekly',
-    priority: 0.85,
-  }));
-
-  // -------------------------------------------------------------------------
-  // 5. DYNAMIC BLOG POSTS
+  // 2. BLOG POSTS — lastModified follows post.updated when set, else post.date
   // -------------------------------------------------------------------------
   const blogPostPages: MetadataRoute.Sitemap = blogPosts.map((post) => ({
     url: `${baseUrl}/blog/${post.slug}`,
-    lastModified: new Date(post.date),
+    lastModified: new Date(post.updated ?? post.date),
     changeFrequency: 'monthly',
     priority: 0.7,
   }));
 
-  // -------------------------------------------------------------------------
-  // COMBINE & RETURN
-  // -------------------------------------------------------------------------
-  return [
-    ...corePages,
-    ...channelPages,
-    ...blogPostPages,
-    ...legalPages,
-  ];
+  return [...corePages, ...blogPostPages];
 }

@@ -119,13 +119,6 @@ export function ProductSchema() {
       '@type': 'Brand',
       name: CONSTANTS.BRAND_NAME,
     },
-    aggregateRating: {
-      '@type': 'AggregateRating',
-      ratingValue: '4.9',
-      reviewCount: '1255',
-      bestRating: '5',
-      worstRating: '1',
-    },
     offers: PLAN_OFFERS.map((offer) => ({ ...offer, ...commonOfferDefaults })),
   };
 

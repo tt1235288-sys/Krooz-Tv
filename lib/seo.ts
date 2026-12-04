@@ -66,7 +66,7 @@ export const CONSTANTS = {
     email: 'support@krooziptv.us', // ⚠️ Replace with your real support email
     phone: '+1 (818) 855-4207', // display string (UI)
     phoneE164: '+18188554207', // schema.org telephone
-    whatsapp: '+1 555 010 0199', // ⚠️ Replace with your real WhatsApp number
+    whatsapp: '+1 (818) 855-4207', // ⚠️ Replace with your real WhatsApp number
     whatsappUrl: 'https://support-tv.online', // ⚠️ Replace with your real wa.me link
     supportHours: '24/7 US Customer Support via Email and Live Chat',
   },
@@ -134,12 +134,40 @@ const containsBrand = (s: string): boolean =>
   s.toLowerCase().includes(BRAND_NAME.toLowerCase());
 
 // ---------------------------------------------------------------------------
+// ROBOTS PRESETS
+// ---------------------------------------------------------------------------
+// NOINDEX_ROBOTS: for routes that must stay out of Google's index but whose
+// links should still be followed (legal pages, channel category pages).
+// Every route using it must also be absent from app/sitemap.ts.
+export const NOINDEX_ROBOTS: NonNullable<Metadata['robots']> = {
+  index: false,
+  follow: true,
+  googleBot: {
+    index: false,
+    follow: true,
+  },
+};
+
+const INDEX_ROBOTS: NonNullable<Metadata['robots']> = {
+  index: true,
+  follow: true,
+  googleBot: {
+    index: true,
+    follow: true,
+    'max-video-preview': -1,
+    'max-image-preview': 'large',
+    'max-snippet': -1,
+  },
+};
+
+// ---------------------------------------------------------------------------
 // SEO METADATA GENERATOR
 // ---------------------------------------------------------------------------
 export const generateSEOMetadata = (
   pageName: string,
   description?: string,
-  path: string = '/'
+  path: string = '/',
+  options: { noindex?: boolean } = {}
 ): Metadata => {
   // Enforces strict 150-160 character count for Google snippet optimisation
   const defaultDescription =
@@ -180,11 +208,6 @@ export const generateSEOMetadata = (
     metadataBase: new URL(SITE_URL),
     alternates: {
       canonical: fullCanonicalUrl,
-      languages: {
-        'en-US': fullCanonicalUrl,
-        'en-CA': fullCanonicalUrl,
-        'x-default': fullCanonicalUrl,
-      },
     },
     openGraph: {
       title: fullTitle,
@@ -208,17 +231,7 @@ export const generateSEOMetadata = (
       description: defaultDescription,
       images: [`${SITE_URL}/img/og-image.webp`],
     },
-    robots: {
-      index: true,
-      follow: true,
-      googleBot: {
-        index: true,
-        follow: true,
-        'max-video-preview': -1,
-        'max-image-preview': 'large',
-        'max-snippet': -1,
-      },
-    },
+    robots: options.noindex ? NOINDEX_ROBOTS : INDEX_ROBOTS,
     authors: [{ name: BRAND_NAME, url: SITE_URL }],
     creator: BRAND_NAME,
     publisher: BRAND_NAME,

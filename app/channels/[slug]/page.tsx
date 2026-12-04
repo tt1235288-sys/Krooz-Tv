@@ -4,7 +4,7 @@ import {
   getAllCategorySlugs,
   type CountryCode,
 } from '@/lib/channels-data';
-import { CONSTANTS, generateSEOMetadata } from '@/lib/seo';
+import { CONSTANTS, NOINDEX_ROBOTS } from '@/lib/seo';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { Metadata } from 'next';
@@ -297,7 +297,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const category = getChannelCategoryBySlug(resolvedParams.slug);
 
   if (!category) {
-    return generateSEOMetadata('Channel Category Not Found');
+    // Unknown slug -> notFound() (404). No canonical: it would point at "/".
+    return { title: 'Channel Category Not Found', robots: NOINDEX_ROBOTS };
   }
 
   const title = `${category.name} | Krooz TV 4K Streaming 2026`;
@@ -310,11 +311,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     keywords: category.keywords.join(', '),
     alternates: {
       canonical: `${SITE_URL}/channels/${category.slug}`,
-      languages: {
-        'en-US': `${SITE_URL}/channels/${category.slug}`,
-        'en-CA': `${SITE_URL}/channels/${category.slug}`,
-        'x-default': `${SITE_URL}/channels/${category.slug}`,
-      },
     },
     openGraph: {
       title,
@@ -338,17 +334,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       description,
       images: [`${SITE_URL}/img/background.webp`],
     },
-    robots: {
-      index: true,
-      follow: true,
-      googleBot: {
-        index: true,
-        follow: true,
-        'max-video-preview': -1,
-        'max-image-preview': 'large',
-        'max-snippet': -1,
-      },
-    },
+    // Channel category pages are intentionally noindex (and absent from
+    // app/sitemap.ts); links on them are still followed.
+    robots: NOINDEX_ROBOTS,
   };
 }
 

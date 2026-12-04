@@ -24,7 +24,8 @@ const PAGE_URL = `${SITE_URL}/terms`;
 export const metadata = generateSEOMetadata(
   'Terms & Conditions',
   `Read the Krooz TV Terms of Service. Clear agreements about subscriptions, our quality guarantee, acceptable use, and US legal jurisdiction.`,
-  '/terms'
+  '/terms',
+  { noindex: true } // legal page: kept out of the index and the sitemap
 );
 
 // ---------------------------------------------------------------------------

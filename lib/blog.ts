@@ -8,6 +8,15 @@ export interface BlogPost {
   excerpt?: string;
   content: string;
   date: string;
+  /** ISO date of the last substantive content edit (dateModified, sitemap lastmod). */
+  updated?: string;
+  /**
+   * <title> override, max 60 chars. Use when `title` (the on-page H1) is too
+   * long and would otherwise be cut mid-phrase with an ellipsis.
+   */
+  seoTitle?: string;
+  /** Meta description override, max 160 chars, when `description` is longer. */
+  seoDescription?: string;
   author: string;
   keywords: string[];
   image: string;
@@ -391,6 +400,8 @@ export const blogPosts: BlogPost[] = [
   id: "6",
   slug: "multi-connection-iptv-plans-explained",
   title: "Multi-Connection IPTV Plans Explained: Stream on Multiple TVs Without IP Conflicts",
+  seoTitle: "Multi-Connection IPTV Plans: Watch on Multiple TVs at Once",
+  seoDescription: "Learn how multi-connection IPTV plans work: devices vs simultaneous streams, how IP locks affect viewing, and how to pick the right plan for your home.",
   description: "Learn how IPTV multiple connections work, the difference between connected devices and simultaneous streams, how IP locks affect viewing, and how to choose the right plan for your household.",
   excerpt: "Want to watch IPTV on multiple TVs at the same time? Understand simultaneous connections, IP restrictions, and how to choose the right multi-device plan.",
   date: "2026-12-03",
@@ -642,7 +653,7 @@ export const blogPosts: BlogPost[] = [
 
 <ol>
   <li><strong>Check device compatibility.</strong> Confirm that your television, streaming stick, mobile device, or other hardware supports a compatible IPTV player.</li>
-  <li><strong>Choose an IPTV player.</strong> Select an application suitable for your device and personal preferences.</li>
+  <li><strong>Choose an IPTV player.</strong> Select an application suitable for your device and personal preferences. Our <a href="/blog/best-iptv-player-large-playlists" class="internal-link">IPTV player comparison</a> can help you decide.</li>
   <li><strong>Follow the provider's setup instructions.</strong> Use the subscription details and configuration guidance supplied for your account.</li>
   <li><strong>Configure each device.</strong> Repeat the setup process on the additional televisions or streaming devices you plan to use.</li>
   <li><strong>Test simultaneous playback.</strong> Start streams on the number of devices allowed by your plan and confirm that they work as expected.</li>
@@ -739,6 +750,7 @@ export const blogPosts: BlogPost[] = [
     id: "5",
     slug: "best-iptv-player-large-playlists",
     title: `Best IPTV Player for Large Playlists: IBO vs TiviMate vs Smarters`,
+    seoTitle: "Best IPTV Player for Large Playlists: TiviMate, IBO, Smarters",
     description: `Find the best IPTV player for large playlists. Compare IBO Player Pro, TiviMate and IPTV Smarters for devices, EPG, performance and cost.`,
     excerpt: `Comparing IBO Player Pro, TiviMate and IPTV Smarters for large IPTV playlists? Discover their differences, device compatibility and what matters most for 20,000+ channels.`,
     date: "2026-12-03",
@@ -786,7 +798,7 @@ export const blogPosts: BlogPost[] = [
       <h2>What Makes an IPTV Player Good for Large Playlists?</h2>
 
       <p>
-        A large playlist is not simply a list with a high channel count. It may contain thousands of live TV entries, multiple language categories, radio stations, movie libraries, series seasons, and EPG records covering several days. Every additional item can increase the amount of information an application needs to process, display, search, and organize.
+        A large playlist is not simply a list with a high channel count. It may contain thousands of live TV entries, multiple language categories, radio stations, movie libraries, series seasons, and EPG records covering several days. Every additional item can increase the amount of information an application needs to process, display, search, and organize. If you are new to playlist files, our guide to <a href="/blog/what-is-m3u8-playlist" class="internal-link">what an M3U8 playlist is</a> explains how they are structured.
       </p>
 
       <p>
@@ -903,7 +915,7 @@ export const blogPosts: BlogPost[] = [
       <h3>TiviMate: A strong choice for Android TV organization</h3>
 
       <p>
-        TiviMate is designed specifically for Android TV and remote-control navigation. Its documented features include multiple playlists, favourites, search, catch-up, recording, multiview, and parental controls. These features make it a particularly interesting option for people who spend a lot of time navigating live television.
+        TiviMate is designed specifically for Android TV and remote-control navigation. Its documented features include multiple playlists, favourites, search, catch-up, recording, multiview, and parental controls. These features make it a particularly interesting option for people who spend a lot of time navigating live television. Our <a href="/blog/what-is-tivimate" class="internal-link">TiviMate explainer</a> covers the free and Premium versions in more detail.
       </p>
 
       <p>
@@ -931,7 +943,7 @@ export const blogPosts: BlogPost[] = [
       <h3>IPTV Smarters Pro: A flexible general-purpose alternative</h3>
 
       <p>
-        IPTV Smarters Pro is another option to consider if you want a familiar IPTV interface across supported devices. Its official platform information lists support for Android, iOS, Apple TV, Windows, Mac, and web access. Available versions and features can vary, so check the publisher's current listing before installing.
+        IPTV Smarters Pro is another option to consider if you want a familiar IPTV interface across supported devices. Its official platform information lists support for Android, iOS, Apple TV, Windows, Mac, and web access. Available versions and features can vary, so check the publisher's current listing before installing. Our <a href="/blog/iptv-smarters-pro-subscription" class="internal-link">IPTV Smarters Pro setup and review guide</a> walks through the login options step by step.
       </p>
 
       <p>
@@ -994,7 +1006,7 @@ export const blogPosts: BlogPost[] = [
       </p>
 
       <p>
-        Fire TV and Firestick compatibility should be checked separately. Fire OS is based on Android, but not every Android TV application is officially distributed through the Amazon Appstore. Check the current installation method and supported version before choosing TiviMate or another player. If you are unsure, our <a href="/setup" class="internal-link">Firestick and IPTV installation guide</a> is a useful place to start.
+        Fire TV and Firestick compatibility should be checked separately. Fire OS is based on Android, but not every Android TV application is officially distributed through the Amazon Appstore. Check the current installation method and supported version before choosing TiviMate or another player. For TiviMate specifically, follow our <a href="/blog/how-to-install-tivimate-firestick" class="internal-link">TiviMate Firestick installation steps</a>. If you are unsure about other players, our <a href="/setup" class="internal-link">Firestick and IPTV installation guide</a> is a useful place to start.
       </p>
 
       <h3>Samsung and LG Smart TVs</h3>
@@ -1209,6 +1221,8 @@ export const blogPosts: BlogPost[] = [
     id: "1",
     slug: "what-is-m3u8-playlist",
     title: `What Is an M3U8 Playlist? The Complete 2026 Guide for US IPTV Users`,
+    seoTitle: "What Is an M3U8 Playlist? A 2026 Guide for US IPTV Users",
+    updated: "2026-12-03",
     description: `What is M3U8? This guide explains the IPTV playlist format, how an M3U playlist IPTV works, and why your player needs it to stream in real 4K with Krooz TV.`,
     excerpt: `M3U8 is the file format behind almost every IPTV playlist on the planet. Here is what it actually is, how it works, and why it matters for your Krooz TV setup.`,
     date: "2026-10-15",
@@ -1243,7 +1257,7 @@ export const blogPosts: BlogPost[] = [
       </p>
 
       <p>
-        We will also cover how Xtream Codes login compares to raw M3U8 links, since that is the single most common confusion we field from new Krooz TV subscribers every week. If you are still deciding on a provider, our guide on <a href="/blog/best-live-tv-streaming-service" class="internal-link">the best live TV streaming service in the USA</a> is a good starting point before you dive into the technical side.
+        We will also cover how Xtream Codes login compares to raw M3U8 links, since that is the single most common confusion we field from new Krooz TV subscribers every week. If you are still choosing an app to load your playlist into, our <a href="/blog/best-iptv-player-large-playlists" class="internal-link">comparison of the best IPTV players for large playlists</a> is a good starting point before you dive into the technical side.
       </p>
 
       <img src="/img/blog/article-01/cover.webp" alt="M3U8 IPTV playlist file opened on a laptop screen showing stream URLs" class="article-image" />
@@ -1538,6 +1552,8 @@ export const blogPosts: BlogPost[] = [
     id: "2",
     slug: "iptv-smarters-pro-subscription",
     title: `IPTV Smarters Pro Subscription: Full Setup & Review Guide (2026)`,
+    seoTitle: "IPTV Smarters Pro Subscription: Setup & Review Guide (2026)",
+    updated: "2026-12-03",
     description: `IPTV Smarters Pro subscription guide. What is IPTV Smarters Pro, how to set it up on any device, and how to activate it free with Krooz TV.`,
     excerpt: `IPTV Smarters Pro is one of the most popular IPTV players in the world. Here is what it actually does, how to set it up, and how to get it working on your device in minutes with Krooz TV.`,
     date: "2026-10-20",
@@ -1572,7 +1588,7 @@ export const blogPosts: BlogPost[] = [
       </p>
 
       <p>
-        We will also compare it against the other two major IPTV players, IBO Player Pro and TiviMate, since that comparison is the single most common question we field from new Krooz TV subscribers. If you want to see the wider context on streaming services before you decide on a player, our guide on <a href="/blog/best-live-tv-streaming-service" class="internal-link">the best live TV streaming service in the USA</a> is a good place to start.
+        We will also compare it against the other two major IPTV players, IBO Player Pro and TiviMate, since that comparison is the single most common question we field from new Krooz TV subscribers. For a side-by-side look at how all three players handle big channel lists, see our <a href="/blog/best-iptv-player-large-playlists" class="internal-link">IBO Player Pro, TiviMate and IPTV Smarters comparison</a>.
       </p>
 
       <img src="/img/blog/article-02/cover.webp" alt="IPTV Smarters Pro subscription app interface displayed on a Smart TV" class="article-image" />
@@ -1848,6 +1864,8 @@ export const blogPosts: BlogPost[] = [
     id: "3",
     slug: "what-is-tivimate",
     title: `What Is TiviMate? The US IPTV Player Explained (2026)`,
+    seoDescription: "What is TiviMate? How the Android TV IPTV player works, how it compares to IBO Player Pro and IPTV Smarters Pro, and how to set it up in the USA.",
+    updated: "2026-12-03",
     description: `What is TiviMate? This guide explains the TiviMate IPTV player, how it compares to IBO Player Pro and IPTV Smarters Pro, and how to set it up in the USA with Krooz TV.`,
     excerpt: `TiviMate is one of the most customizable IPTV players on the market. Here is what it actually does, who it is built for, and how it stacks up against the alternatives for your Krooz TV subscription.`,
     date: "2026-10-25",
@@ -1882,7 +1900,7 @@ export const blogPosts: BlogPost[] = [
       </p>
 
       <p>
-        We will also cover how TiviMate pairs with a subscription from Krooz TV, since the player is only as good as the service behind it. If you want the wider context on streaming services before deciding on a player, our guide on <a href="/blog/best-live-tv-streaming-service" class="internal-link">the best live TV streaming service in the USA</a> is the right starting point.
+        We will also cover how TiviMate pairs with a subscription from Krooz TV, since the player is only as good as the service behind it. If you want to compare it with the alternatives before deciding on a player, our <a href="/blog/best-iptv-player-large-playlists" class="internal-link">comparison of the best IPTV players for large playlists</a> is the right starting point.
       </p>
 
       <img src="/img/blog/article-03/cover.webp" alt="TiviMate IPTV player interface showing channel guide on a Smart TV" class="article-image" />
@@ -2151,6 +2169,8 @@ export const blogPosts: BlogPost[] = [
     id: "4",
     slug: "how-to-install-tivimate-firestick",
     title: `How to Install TiviMate on Firestick in Under 5 Minutes (2026)`,
+    seoTitle: "How to Install TiviMate on Firestick in 5 Minutes (2026)",
+    seoDescription: "How to install TiviMate on Firestick step by step: sideload the app, log in with Xtream Codes, and start streaming with Krooz TV in under five minutes.",
     description: `How to install TiviMate on Firestick step by step. Sideload the app, log in with Xtream Codes, and start streaming 4K channels in under five minutes with Krooz TV.`,
     excerpt: `TiviMate is not in the Amazon App Store, but installing it on Firestick is still quick. Here is the exact step by step process, from Downloader to first channel with Krooz TV.`,
     date: "2026-10-30",

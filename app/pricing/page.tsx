@@ -2,7 +2,6 @@
 // ✅ Server Component — no "use client". Static content server-rendered.
 // Client interactivity isolated to <PricingSection />, <FAQItem />, <ShareButtons />.
 
-import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import PricingSection from '../components/PricingSection';
@@ -31,31 +30,7 @@ import {
 
 const BRAND = CONSTANTS.BRAND_NAME;
 
-// ---------------------------------------------------------------------------
-// SEO
-// ---------------------------------------------------------------------------
-export const metadata: Metadata = {
-  title: `IPTV Subscription Plans & Pricing — 4K Subscriptions`,
-  description:
-    'Compare IPTV Subscription plans: 36,000+ live channels, 120,000+ movies and shows in 4K. USD pricing, no lock-in contract, free 24-hour trial, chat setup.',
-  openGraph: {
-    title: `IPTV Subscription Plans & Pricing | ${BRAND}`,
-    description:
-      'Pick a 3, 6 or 12 month IPTV Subscription plan. Instant activation, New York and Los Angeles edge servers, 4K streaming on every device.',
-    type: 'website',
-    url: `${CONSTANTS.SITE_URL}/pricing`,
-    // Page-level openGraph REPLACES the layout's object (shallow merge), so
-    // url/images must be restated here or they are dropped.
-    images: [
-      {
-        url: `${CONSTANTS.SITE_URL}/img/og-image.webp`,
-        width: 1200,
-        height: 630,
-        alt: `${CONSTANTS.BRAND_NAME}`,
-      },
-    ],
-  },
-};
+// SEO: metadata + JSON-LD are defined once in ./layout.tsx.
 
 // ---------------------------------------------------------------------------
 // SVG Flag Badges — US, CA, UK, AU (US first)

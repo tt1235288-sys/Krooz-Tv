@@ -80,11 +80,6 @@ export const metadata: Metadata = {
   },
   alternates: {
     canonical: PAGE_URL,
-    languages: {
-      'en-US': PAGE_URL,
-      'en-CA': PAGE_URL,
-      'x-default': PAGE_URL,
-    },
   },
   openGraph: {
     title: PAGE_TITLE,

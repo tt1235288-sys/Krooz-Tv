@@ -19,12 +19,16 @@ const PAGE_URL = `${SITE_URL}/pricing`;
 // ---------------------------------------------------------------------------
 // SEO STRINGS
 // ---------------------------------------------------------------------------
+// Single source of /pricing metadata (page.tsx exports none).
+// Title leads with the brand: GSC shows /pricing surfacing mostly for brand
+// queries ("krooz tv", "krooz iptv"). "$39" = cheapest plan shown on the page.
+// Description is the one that was live in production.
 const PAGE_TITLE = clampTitle(
-  `Krooz TV Pricing & Plans | 4K Live Channels`
+  `Krooz TV Pricing: IPTV Subscription Plans from $39`
 );
 
 const PAGE_DESCRIPTION = clampDescription(
-  `Compare Krooz TV plans from USD $39. 3, 6, or 12 month subscriptions. 36,000+ channels, 120,000+ movies, free trial first, no lock in.`
+  `Compare IPTV Subscription plans: 36,000+ live channels, 120,000+ movies and shows in 4K. USD pricing, no lock-in contract, free 24-hour trial, chat setup.`
 );
 
 // ---------------------------------------------------------------------------
@@ -57,11 +61,6 @@ export const metadata: Metadata = {
   },
   alternates: {
     canonical: PAGE_URL,
-    languages: {
-      'en-US': PAGE_URL,
-      'en-CA': PAGE_URL,
-      'x-default': PAGE_URL,
-    },
   },
   openGraph: {
     title: PAGE_TITLE,
@@ -233,13 +232,6 @@ const PricingPageSchema = () => {
         },
         sku: 'KROOZ-US-PRICING',
         category: 'Streaming Service',
-        aggregateRating: {
-          '@type': 'AggregateRating',
-          ratingValue: '4.9',
-          reviewCount: '1255',
-          bestRating: '5',
-          worstRating: '1',
-        },
         offers: planOffers,
       },
 

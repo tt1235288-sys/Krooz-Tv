@@ -24,7 +24,8 @@ const PAGE_URL = `${SITE_URL}/refund-policy`;
 export const metadata = generateSEOMetadata(
   'Refund & Guarantee Policy',
   `Read the official terms of the Krooz TV 7 day quality guarantee. Transparent technical guidelines and support procedures for US customers.`,
-  '/refund-policy'
+  '/refund-policy',
+  { noindex: true } // legal page: kept out of the index and the sitemap
 );
 
 // ---------------------------------------------------------------------------
@@ -250,7 +251,7 @@ export default function RefundPolicyPage() {
               <div className="p-5 rounded-2xl bg-[#0a2540]/60 border border-[#e5e7eb]/10 text-center flex flex-col justify-between hover:border-[#ffd000] transition-colors">
                 <div>
                   <Wrench className="w-6 h-6 text-[#ffd000] mx-auto mb-2" />
-                  <h4 className="font-bold text-sm text-[#f4f4f6] mb-1">1. Line Verification</h4>
+                  <h3 className="font-bold text-sm text-[#f4f4f6] mb-1">1. Line Verification</h3>
                   <p className="text-xs text-[#e5e7eb]/60 font-medium">
                     We verify your account token on our active server ports.
                   </p>
@@ -259,7 +260,7 @@ export default function RefundPolicyPage() {
               <div className="p-5 rounded-2xl bg-[#0a2540]/60 border border-[#e5e7eb]/10 text-center flex flex-col justify-between hover:border-[#ffd000] transition-colors">
                 <div>
                   <Wifi className="w-6 h-6 text-[#ffd000] mx-auto mb-2" />
-                  <h4 className="font-bold text-sm text-[#f4f4f6] mb-1">2. Server Reset</h4>
+                  <h3 className="font-bold text-sm text-[#f4f4f6] mb-1">2. Server Reset</h3>
                   <p className="text-xs text-[#e5e7eb]/60 font-medium">
                     We reroute your streaming profile to an alternate New York or Los Angeles node.
                   </p>
@@ -268,7 +269,7 @@ export default function RefundPolicyPage() {
               <div className="p-5 rounded-2xl bg-[#0a2540]/60 border border-[#e5e7eb]/10 text-center flex flex-col justify-between hover:border-[#ffd000] transition-colors">
                 <div>
                   <FileCheck className="w-6 h-6 text-[#ffd000] mx-auto mb-2" />
-                  <h4 className="font-bold text-sm text-[#f4f4f6] mb-1">3. Release</h4>
+                  <h3 className="font-bold text-sm text-[#f4f4f6] mb-1">3. Release</h3>
                   <p className="text-xs text-[#e5e7eb]/60 font-medium">
                     If the outage remains unresolvable, immediate refund approval follows.
                   </p>

@@ -234,7 +234,15 @@ export default function FaqList() {
         dangerouslySetInnerHTML={{ __html: FAQ_JSON_LD_STRING }}
       />
 
-      <section className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-16 w-full">
+      <section
+        aria-labelledby="faq-list-heading"
+        className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-16 w-full"
+      >
+        {/* Section heading for the outline / screen readers: the question
+            <h3>s below would otherwise follow the page <h1> directly. */}
+        <h2 id="faq-list-heading" className="sr-only">
+          Krooz TV questions and answers
+        </h2>
 
         {/* Search */}
         <div className="w-full max-w-xl mx-auto relative mb-10 group">

@@ -12,13 +12,15 @@ const clampTitle = (s: string, max = 60): string => truncateAtWord(s, max);
 const clampDescription = (s: string, max = 160): string =>
   s.length <= max ? s : s.slice(0, max - 3).trimEnd() + '...';
 
+// Single source of /faq metadata (page.tsx exports none). These are the values
+// that were live in production, so Google sees no title/description change.
 const PAGE_TITLE = clampTitle(
-  `Krooz TV FAQ | Setup, Channels & Billing Help`
-); // 45 chars
+  `Krooz TV FAQ — Setup, Billing, Devices`
+);
 
 const PAGE_DESCRIPTION = clampDescription(
-  `Answers to the most common questions about Krooz TV. 4K streaming, Smart TV setup, USD payments, free trial, and 24/7 chat help.`
-); // ~135 chars
+  `Answers to common Krooz TV questions: setup on Smart TV and Firestick, free trials, supported devices, USD payment methods, and 24/7 chat support.`
+);
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -43,11 +45,6 @@ export const metadata: Metadata = {
   publisher: BRAND,
   alternates: {
     canonical: PAGE_URL,
-    languages: {
-      'en-US': PAGE_URL,
-      'en-CA': PAGE_URL,
-      'x-default': PAGE_URL,
-    },
   },
   openGraph: {
     title: PAGE_TITLE,

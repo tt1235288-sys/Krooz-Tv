@@ -153,12 +153,12 @@ export default function Footer() {
             aria-labelledby="footer-nav-heading"
             className="lg:col-span-2"
           >
-            <h3
+            <h2
               id="footer-nav-heading"
               className="text-[#f4f4f6] font-black mb-5 tracking-widest uppercase text-sm border-b-2 border-[#ffd000] pb-1 inline-block"
             >
               Navigation
-            </h3>
+            </h2>
             <ul className="space-y-3 text-sm font-bold">
               {NAV_LINKS.map((link) => (
                 <li key={link.name}>
@@ -178,12 +178,12 @@ export default function Footer() {
             aria-labelledby="footer-channels-heading"
             className="lg:col-span-3"
           >
-            <h3
+            <h2
               id="footer-channels-heading"
               className="text-[#f4f4f6] font-black mb-5 tracking-widest uppercase text-sm border-b-2 border-[#ffd000] pb-1 inline-block"
             >
               Channel Packages
-            </h3>
+            </h2>
             <ul className="space-y-3 text-sm font-bold">
               {channelsData.map((category) => (
                 <li key={category.slug}>
@@ -203,12 +203,12 @@ export default function Footer() {
             aria-labelledby="footer-legal-heading"
             className="lg:col-span-2"
           >
-            <h3
+            <h2
               id="footer-legal-heading"
               className="text-[#f4f4f6] font-black mb-5 tracking-widest uppercase text-sm border-b-2 border-[#ffd000] pb-1 inline-block"
             >
               Legal
-            </h3>
+            </h2>
             <ul className="space-y-3 text-sm font-bold">
               {LEGAL_LINKS.map((link) => (
                 <li key={link.name}>

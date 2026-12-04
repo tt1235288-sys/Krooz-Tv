@@ -1,8 +1,7 @@
 // app/faq/page.tsx
-// ✅ Server Component — no "use client". Full metadata export, hero + static
+// ✅ Server Component — no "use client". Metadata in ./layout.tsx; hero + static
 //    sections server-rendered. Client interactivity isolated to <FaqList />.
 
-import type { Metadata } from 'next';
 import Link from 'next/link';
 import { CONSTANTS } from '@/lib/seo';
 import {
@@ -21,33 +20,9 @@ import FaqList from './FaqList';
 import ShareButtons from '../components/ShareButtons';
 import { FlagUS, FlagCA, FlagUK, FlagAU } from '../components/Flags';
 
-const SITE_URL = `https://${CONSTANTS.DOMAIN}`;
 const BRAND = CONSTANTS.BRAND_NAME;
 
-// ---------------------------------------------------------------------------
-// SEO — non-indexable conversion/utility page per project spec
-// ---------------------------------------------------------------------------
-export const metadata: Metadata = {
-  title: { absolute: `Krooz TV FAQ — Setup, Billing, Devices` },
-  description: `Answers to common Krooz TV questions: setup on Smart TV and Firestick, free trials, supported devices, USD payment methods, and 24/7 chat support.`,
-  alternates: { canonical: `${SITE_URL}/faq` },
-  openGraph: {
-    title: `Krooz TV FAQ — Setup, Billing, Devices`,
-    description: `Everything you need to know about Krooz TV, 4K streaming, Smart TV setup, and secure USD payments.`,
-    url: `${SITE_URL}/faq`,
-    type: 'website',
-    // Page-level openGraph REPLACES the layout's object (shallow merge), so
-    // url/images must be restated here or they are dropped.
-    images: [
-      {
-        url: `${CONSTANTS.SITE_URL}/img/og-image.webp`,
-        width: 1200,
-        height: 630,
-        alt: `${CONSTANTS.BRAND_NAME}`,
-      },
-    ],
-  },
-};
+// SEO: metadata (indexable, self-canonical) is defined once in ./layout.tsx.
 
 // ---------------------------------------------------------------------------
 // Module-scope constants (no per-render allocation)

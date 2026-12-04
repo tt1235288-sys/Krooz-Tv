@@ -1,6 +1,5 @@
 // Server Component: interactive pieces (sliders, pricing, FAQ, counters,
 // animations) are their own 'use client' components imported below.
-import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import Image from 'next/image';
 import { CONSTANTS } from '@/lib/seo';
@@ -35,40 +34,21 @@ import AnimatedCounter from '../components/AnimatedCounter';
 import TargetCountries from '../components/TargetCountries';
 import ShareButtons from '../components/ShareButtons';
 
-// Lazy loaded components keep the page fast and improve Core Web Vitals
-const PricingSection = dynamic(() => import('../components/PricingSection'), {
-  loading: () => (
-    <div className="min-h-[600px] flex items-center justify-center">
-      <div className="h-12 w-12 animate-spin rounded-full border-4 border-[#ffd000] border-t-transparent" />
-    </div>
-  ),
-});
+// Direct imports, not next/dynamic: in a Server Component, next/dynamic wraps
+// each section in a Suspense boundary, so the prerendered HTML carried only
+// the loading skeleton and the real section (pricing, FAQ, devices, catalog)
+// arrived inside a <div hidden> segment swapped in by JS. Client components
+// are still code-split into their own chunks by the RSC bundler.
+import PricingSection from '../components/PricingSection';
+import MovieSlider from '../components/MovieSlider';
+import PartnerSlider from '../components/PartnerSlider';
+import GlobalServerMap from '../components/GlobalServerMap';
+import FAQ from '../components/FAQ';
 
-const MovieSlider = dynamic(() => import('../components/MovieSlider'), {
-  loading: () => (
-    <div className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-7xl mx-auto px-4">
-      {[...Array(4)].map((_, i) => (
-        <div key={i} className="aspect-[2/3] bg-[#0a2540] rounded-2xl animate-pulse" />
-      ))}
-    </div>
-  ),
-});
-
-const PartnerSlider = dynamic(() => import('../components/PartnerSlider'), {
-  loading: () => <div className="h-32 bg-transparent max-w-7xl mx-auto" />,
-});
-
-const GlobalServerMap = dynamic(() => import('../components/GlobalServerMap'), {
-  loading: () => <div className="h-[400px] bg-[#0a2540] rounded-3xl animate-pulse max-w-7xl mx-auto" />,
-});
-
-const FAQ = dynamic(() => import('../components/FAQ'), {
-  loading: () => (
-    <div className="min-h-[400px] flex items-center justify-center">
-      <div className="h-12 w-12 animate-spin rounded-full border-4 border-[#ffd000] border-t-transparent" />
-    </div>
-  ),
-});
+// Free trial is arranged on chat, same as every other free-trial CTA on the site.
+const FREE_TRIAL_URL = `${CONSTANTS.CONTACT.whatsappUrl}?text=${encodeURIComponent(
+  `Hi! I would like the free 24 hour ${CONSTANTS.BRAND_NAME} trial.`
+)}`;
 
 export default function Home() {
   return (
@@ -117,12 +97,14 @@ export default function Home() {
             >
               Get Krooz TV Now
             </Link>
-            <Link 
-              href="/free-trial" 
+            <a
+              href={FREE_TRIAL_URL}
+              target="_blank"
+              rel="noopener noreferrer"
               className="w-full sm:w-auto text-center whitespace-nowrap py-3.5 px-8 rounded-full bg-[#0a2540]/80 text-[#f4f4f6] border border-[#e5e7eb]/25 font-black text-sm hover:bg-[#0a2540] transition-all hover:scale-105 uppercase tracking-wider flex items-center justify-center gap-2 shrink-0 backdrop-blur-md"
             >
               <PlayCircle className="w-5 h-5 text-[#ffd000] shrink-0" /> Claim Free Trial
-            </Link>
+            </a>
           </div>
           
           <div className="mt-12 flex flex-wrap justify-center gap-6 text-xs md:text-sm text-[#f4f4f6] font-bold uppercase tracking-widest bg-[#0a2540]/60 backdrop-blur-md px-8 py-4 rounded-3xl border border-[#e5e7eb]/15 shadow-2xl">
@@ -1184,7 +1166,7 @@ export default function Home() {
 
                         <div className="absolute bottom-3 right-3">
                           <span className="px-2.5 py-1 bg-[#0b0914]/80 backdrop-blur-md text-[#f4f4f6] text-[10px] font-extrabold uppercase tracking-wider rounded-lg border border-[#e5e7eb]/20">
-                            5 Min Read
+                            {post.readTime ?? '5 min read'}
                           </span>
                         </div>
                       </div>
@@ -1268,7 +1250,7 @@ export default function Home() {
                   Choose Your Plan
                 </Link>
                 <Link 
-                  href="/firestick-setup" 
+                  href="/setup"
                   className="w-full sm:w-auto text-center whitespace-nowrap inline-flex items-center justify-center gap-2 rounded-2xl border border-[#0a2540]/30 bg-[#f4f4f6] px-8 py-4 text-xs sm:text-sm font-black uppercase tracking-widest text-[#0b0914] hover:bg-[#0a2540]/10 transition-all hover:scale-105 shrink-0 shadow-sm"
                 >
                   <Settings className="h-4 w-4 text-[#0a2540] shrink-0" /> Firestick Setup Guide
